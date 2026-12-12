@@ -82,11 +82,11 @@ export function ellipsis(text: string, max = 48): string {
 }
 
 /** 应用版本号（显示用；打包版本号见 tauri.conf.json） */
-export const APP_VERSION = "3.3.6";
+export const APP_VERSION = "3.3.7";
 
 /** 项目主页 */
 export const PROJECT_URL = "https://github.com/waiseset/Quick-Management";
 
 /** 常用应用后缀 -> 选择文件时使用的过滤器 */
 export const EXE_FILTER = ["exe", "lnk", "bat", "cmd"];
-export const IMAGE_FILTER = ["png", "jpg", "jpeg", "gif", "bmp", "webp", "ico"];
+export const IMAGE_FILTER = ["png", "jpg", "jpeg", "gif", "bmp", "webp", "ico", "svg"];

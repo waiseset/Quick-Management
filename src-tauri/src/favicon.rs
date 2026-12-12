@@ -1,5 +1,5 @@
-//! 网页 favicon 抓取：拉取首页 HTML -> 找 <link rel="...icon..."> -> 下载并转成 PNG base64。
-//! 找不到声明时回退到站点根目录的 /favicon.ico。
+//! 网页 favicon 抓取：拉取首页 HTML -> 找 <link rel="...icon..."> -> 下载并转成图标 data。
+//! 位图转成 PNG base64，SVG 保留矢量。找不到声明时回退到站点根目录的 /favicon.ico。
 
 use std::io::Read;
 use std::time::Duration;
@@ -31,12 +31,13 @@ fn agent() -> ureq::Agent {
         .into()
 }
 
-/// 把底层网络错误压成一句中文提示，不把内部的英文报错抛给用户
+/// 把底层网络错误压成一句中文提示，不把内部的英文报错抛给用户。
+/// 只说「图标取不到」，不判断网址本身是否可访问——站点可能只是拦截了抓取请求。
 fn friendly_error(url: &str) -> String {
     let host = url.split("://").nth(1).and_then(|rest| rest.split('/').next());
     match host {
-        Some(host) => format!("无法访问 {host}"),
-        None => "无法访问该网址".to_string(),
+        Some(host) => format!("暂时无法获取 {host} 的网站图标"),
+        None => "暂时无法获取该网站的图标".to_string(),
     }
 }
 
@@ -80,25 +81,24 @@ fn normalize(input: &str) -> Result<Url, String> {
 
 pub fn fetch(input: &str) -> Result<IconData, String> {
     let page = normalize(input)?;
-    let mut last_error: Option<String> = None;
+    let mut page_loaded = false;
 
     // 1) 解析首页声明的图标
     match http_get(page.as_str(), MAX_HTML) {
         Ok((html, _, _)) => {
+            page_loaded = true;
             let text = String::from_utf8_lossy(&html).to_string();
             if let Some(href) = find_icon_href(&text) {
-                match page.join(href.trim()) {
-                    Ok(icon_url) => match http_get(icon_url.as_str(), MAX_IMAGE) {
-                        Ok((bytes, mime, _)) => {
-                            return encode(&bytes, &mime, icon_url.as_str());
+                if let Ok(icon_url) = page.join(href.trim()) {
+                    if let Ok((bytes, mime, _)) = http_get(icon_url.as_str(), MAX_IMAGE) {
+                        if let Ok(icon) = encode(&bytes, &mime, icon_url.as_str()) {
+                            return Ok(icon);
                         }
-                        Err(error) => last_error = Some(error),
-                    },
-                    Err(error) => last_error = Some(format!("图标地址无效: {error}")),
+                    }
                 }
             }
         }
-        Err(error) => last_error = Some(error),
+        Err(_) => {}
     }
 
     // 2) 回退到 /favicon.ico
@@ -107,10 +107,9 @@ pub fn fetch(input: &str) -> Result<IconData, String> {
         .map_err(|e| format!("无法构造图标地址: {e}"))?;
     match http_get(fallback.as_str(), MAX_IMAGE) {
         Ok((bytes, mime, _)) => encode(&bytes, &mime, fallback.as_str()),
-        Err(_) => {
-            let _ = last_error;
-            Err(friendly_error(page.as_str()))
-        }
+        // 首页已经能打开，只是没有可用图标或图标被拦截：绝不误报“网址无法访问”
+        Err(_) if page_loaded => Err("未找到网站图标".into()),
+        Err(_) => Err(friendly_error(page.as_str())),
     }
 }
 
@@ -205,5 +204,22 @@ mod tests {
     #[test]
     fn rejects_empty_input() {
         assert!(super::fetch("   ").is_err());
+    }
+
+    #[test]
+    fn friendly_error_does_not_claim_site_is_unreachable() {
+        let message = super::friendly_error("https://platform.deepseek.com/usage");
+        assert!(message.contains("platform.deepseek.com"));
+        assert!(!message.contains("无法访问"));
+    }
+
+    #[test]
+    fn encodes_svg_without_rasterizing() {
+        use base64::Engine as _;
+        let svg = br#"<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"><rect width="16" height="16"/></svg>"#;
+        let icon = super::encode(svg, "image/svg+xml", "https://example.com/icon.svg").unwrap();
+        assert_eq!(icon.mime, "image/svg+xml");
+        let decoded = base64::engine::general_purpose::STANDARD.decode(icon.data).unwrap();
+        assert_eq!(decoded, svg);
     }
 }

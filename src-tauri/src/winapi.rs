@@ -46,6 +46,9 @@ use crate::shortcut;
 /// 图标最大边长（导出后体积可控）
 const ICON_MAX: u32 = 256;
 
+/// 本地 SVG 图标体积上限，避免把超大文件塞进数据文件
+const MAX_SVG_BYTES: u64 = 2 * 1024 * 1024;
+
 /// 打开目标：应用走 ShellExecuteW("open")，网址同样交给 ShellExecuteW 用默认浏览器打开。
 ///
 /// 有三件事少一件就会出现「打不开 / 打开后不能用」：
@@ -517,8 +520,28 @@ pub fn icon_from_path(path: &str) -> Result<IconData, String> {
         .to_ascii_lowercase();
     match ext.as_str() {
         "png" | "jpg" | "jpeg" | "gif" | "bmp" | "webp" | "ico" => image_file_to_icon(path),
+        "svg" => svg_file_to_icon(path),
         _ => shell_icon(path, ICON_MAX),
     }
+}
+
+/// 本地 SVG -> 原始矢量 data，不经过 image crate，避免栅格化后变模糊
+fn svg_file_to_icon(path: &str) -> Result<IconData, String> {
+    let meta = std::fs::metadata(path).map_err(|e| format!("读取 SVG 失败: {e}"))?;
+    if !meta.is_file() {
+        return Err("不是有效的 SVG 文件".into());
+    }
+    if meta.len() > MAX_SVG_BYTES {
+        return Err("SVG 文件过大（超过 2 MB）".into());
+    }
+    let bytes = std::fs::read(path).map_err(|e| format!("读取 SVG 失败: {e}"))?;
+    if bytes.is_empty() {
+        return Err("SVG 文件为空".into());
+    }
+    Ok(IconData {
+        mime: "image/svg+xml".into(),
+        data: STANDARD.encode(bytes),
+    })
 }
 
 /// 本地图片 -> PNG base64
@@ -819,6 +842,19 @@ mod trim_tests {
         let _ = child.kill();
         let _ = child.wait();
         assert!(activated, "应识别到已运行的 charmap 并置顶窗口");
+    }
+
+    #[test]
+    fn svg_file_keeps_vector_data() {
+        use base64::Engine as _;
+        let path = std::env::temp_dir().join("quick-manage-test-icon.SVG");
+        let svg = br#"<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"><circle cx="16" cy="16" r="15"/></svg>"#;
+        std::fs::write(&path, svg).expect("写入测试 SVG");
+        let icon = super::icon_from_path(path.to_str().expect("临时路径")).expect("读取 SVG 图标");
+        let _ = std::fs::remove_file(&path);
+        assert_eq!(icon.mime, "image/svg+xml");
+        let decoded = base64::engine::general_purpose::STANDARD.decode(icon.data).expect("解码 SVG");
+        assert_eq!(decoded, svg);
     }
 }
 

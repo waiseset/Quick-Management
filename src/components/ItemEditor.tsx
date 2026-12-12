@@ -70,10 +70,10 @@ export function ItemEditor({
     }
   };
 
-  /** 抓取网页 favicon */
-  const grabFavicon = async () => {
+  /** 抓取网页 favicon；silent 用于地址失焦时的自动尝试，失败不打扰用户 */
+  const grabFavicon = async (silent = false) => {
     if (!target.trim()) {
-      showToast("请先填写网址");
+      if (!silent) showToast("请先填写网址");
       return;
     }
     setBusy("favicon");
@@ -81,7 +81,7 @@ export function ItemEditor({
       setIcon(await fetchFavicon(target.trim()));
       if (!name.trim()) setName(hostOf(target.trim()));
     } catch (error) {
-      report(error);
+      if (!silent) report(error);
     } finally {
       setBusy(null);
     }
@@ -214,7 +214,7 @@ export function ItemEditor({
             }
             onChange={(event) => setTarget(event.target.value)}
             onBlur={() => {
-              if (kind === "url" && target.trim() && !icon) void grabFavicon();
+              if (kind === "url" && target.trim() && !icon) void grabFavicon(true);
             }}
           />
           {kind === "url" ? null : (
@@ -247,7 +247,12 @@ export function ItemEditor({
             )}
           </div>
           <div className="icon-actions">
-            <button type="button" className="btn btn-small" onClick={() => void browseImage()}>
+            <button
+              type="button"
+              className="btn btn-small"
+              title="支持 PNG、JPG、GIF、BMP、WebP、ICO、SVG"
+              onClick={() => void browseImage()}
+            >
               选择图片
             </button>
             {kind === "url" ? (
