@@ -4,6 +4,8 @@ import { getCurrentWindow } from "@tauri-apps/api/window";
 import { isTauri } from "../api";
 import { useApp } from "../store";
 import { useContextMenu } from "./ContextMenu";
+import { IconChevronDown, IconCommand, IconSearch, IconX } from "./Icons";
+import { ThemeDialog } from "./ThemeDialog";
 
 /** 参考文档：左上角标题（点击弹出菜单）、右上角 最小化/最大化/关闭 符号 */
 export function TitleBar() {
@@ -20,6 +22,7 @@ export function TitleBar() {
   } = useApp();
   const { open } = useContextMenu();
   const [maximized, setMaximized] = useState(false);
+  const [themeOpen, setThemeOpen] = useState(false);
   const searchRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -65,7 +68,6 @@ export function TitleBar() {
 
   const openAppMenu = (event: React.MouseEvent) => {
     const rect = (event.currentTarget as HTMLElement).getBoundingClientRect();
-    const dark = data.settings.theme === "dark";
     open({
       x: rect.left,
       y: rect.bottom + 6,
@@ -73,11 +75,7 @@ export function TitleBar() {
         { key: "reminder", label: "提醒", onSelect: () => setView("reminder") },
         { key: "vault", label: "隐藏的元素", onSelect: () => setView("vault") },
         { key: "data", label: "数据管理", onSelect: () => setView("data") },
-        {
-          key: "theme",
-          label: dark ? "浅色模式" : "深色模式",
-          onSelect: () => setTheme(dark ? "light" : "dark"),
-        },
+        { key: "theme", label: "主题", onSelect: () => setThemeOpen(true) },
         { key: "about", label: "关于", onSelect: () => setView("about") },
       ],
     });
@@ -93,15 +91,19 @@ export function TitleBar() {
           : "";
 
   return (
-    <header className="titlebar" data-tauri-drag-region>
+    <>
+      <header className="titlebar" data-tauri-drag-region>
       <button
         type="button"
         className="titlebar-brand"
         onClick={openAppMenu}
         onMouseDown={(event) => event.stopPropagation()}
       >
+        <span className="titlebar-brand-mark">
+          <IconCommand size={16} />
+        </span>
         <span className="titlebar-brand-text">快捷管理</span>
-        <span className="titlebar-caret">▾</span>
+        <IconChevronDown size={12} className="titlebar-caret" />
       </button>
 
       <div className="titlebar-description" data-tauri-drag-region>
@@ -109,16 +111,7 @@ export function TitleBar() {
       </div>
 
       <div className="titlebar-search" onMouseDown={(event) => event.stopPropagation()}>
-        <svg
-          className="titlebar-search-icon"
-          width="13"
-          height="13"
-          viewBox="0 0 16 16"
-          aria-hidden="true"
-        >
-          <circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" strokeWidth="1.6" />
-          <path d="M10.8 10.8 14 14" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-        </svg>
+        <IconSearch size={13} className="titlebar-search-icon" />
         <input
           ref={searchRef}
           className="titlebar-search-input"
@@ -137,7 +130,7 @@ export function TitleBar() {
             aria-label="清除搜索"
             onClick={() => setSearchQuery("")}
           >
-            ✕
+            <IconX size={12} />
           </button>
         ) : null}
       </div>
@@ -180,6 +173,14 @@ export function TitleBar() {
           </svg>
         </button>
       </div>
-    </header>
+      </header>
+      {themeOpen ? (
+        <ThemeDialog
+          current={data.settings.theme}
+          onSelect={setTheme}
+          onClose={() => setThemeOpen(false)}
+        />
+      ) : null}
+    </>
   );
 }
