@@ -2,6 +2,7 @@ import { useAddItemFlow } from "../addItem";
 import { useDragList } from "../drag";
 import { useApp } from "../store";
 import { useContextMenu } from "./ContextMenu";
+import { IconGrid } from "./Icons";
 import { ItemCard, useItemClipboard } from "./ItemCard";
 
 /**
@@ -58,6 +59,9 @@ export function ItemGrid() {
 
         {visibleItems.length === 0 ? (
           <div className="item-empty">
+            <div className="item-empty-mark">
+              <IconGrid size={20} />
+            </div>
             <p>这里还没有条目</p>
             <p className="item-empty-hint">右键空白处可以「添加」</p>
           </div>

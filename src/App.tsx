@@ -5,6 +5,7 @@ import { useNameConflictGuard } from "./addItem";
 import { fetchFavicon, isElevated, isTauri, pickIconFromPath } from "./api";
 import { AboutView } from "./components/AboutView";
 import { ContextMenuProvider } from "./components/ContextMenu";
+import { ContentHeader } from "./components/ContentHeader";
 import { DataView } from "./components/DataView";
 import { ItemGrid } from "./components/ItemGrid";
 import { ReminderView } from "./components/ReminderView";
@@ -153,6 +154,7 @@ function Shell() {
       <div className="app-body">
         <Sidebar />
         <main className="content">
+          {view === "main" ? <ContentHeader /> : null}
           {/* 二级分类胶囊属于分类筛选，隐藏页是独立页面，这里只在主视图显示 */}
           {view === "main" ? <SubCategoryBar /> : null}
           {view === "main" ? <ItemGrid /> : null}

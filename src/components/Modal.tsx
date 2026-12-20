@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 
+import { IconX } from "./Icons";
+
 export function Modal({
   title,
   children,
@@ -48,7 +50,7 @@ export function Modal({
         <header className="modal-head">
           <h3>{title}</h3>
           <button type="button" className="icon-button" onClick={onClose} aria-label="关闭">
-            ✕
+            <IconX size={14} />
           </button>
         </header>
         <div className="modal-body">{children}</div>

@@ -7,6 +7,7 @@ import type { SubCategory } from "../types";
 import { useUi } from "../ui";
 import { cx, sortByOrder } from "../util";
 import { useContextMenu } from "./ContextMenu";
+import { IconPlus } from "./Icons";
 
 /**
  * 参考文档第 3 行：二级分类用椭圆胶囊呈现，过多时自动换行。
@@ -172,7 +173,7 @@ export function SubCategoryBar() {
       ))}
 
       <button type="button" className="chip chip-add" title="新建子分类" onClick={requestCreate}>
-        ＋
+        <IconPlus size={13} />
       </button>
     </div>
   );

@@ -13,6 +13,7 @@ import { useContextMenu } from "./ContextMenu";
 import { IconPickerDialog, ItemEditor } from "./ItemEditor";
 import type { ItemDraft } from "./ItemEditor";
 import { ConfirmDialog } from "./Modal";
+import { IconStar } from "./Icons";
 
 /**
  * 条目卡片：主视图与「隐藏的元素」页共用同一份实现，
@@ -201,7 +202,7 @@ export function ItemCard({
         </div>
         {item.favorite ? (
           <span className="item-star" title="已收藏">
-            ★
+            <IconStar size={12} filled />
           </span>
         ) : null}
       </div>

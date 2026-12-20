@@ -13,12 +13,12 @@ def render(size: int) -> Image.Image:
     d = ImageDraw.Draw(im)
     pad = round(s * 0.055)
     radius = round(s * 0.24)
-    d.rounded_rectangle((pad, pad, s - pad, s - pad), radius=radius, fill=(12, 12, 14, 255))
+    d.rounded_rectangle((pad, pad, s - pad, s - pad), radius=radius, fill=(255, 255, 255, 255))
     # 顶部一圈极细高光，保持黑白但不显得死板
     d.rounded_rectangle(
         (pad + s * 0.018, pad + s * 0.018, s - pad - s * 0.018, s - pad - s * 0.018),
         radius=radius - s * 0.015,
-        outline=(58, 58, 64, 255),
+        outline=(214, 214, 218, 255),
         width=max(1, round(s * 0.012)),
     )
     cell = round(s * 0.19)
@@ -29,7 +29,7 @@ def render(size: int) -> Image.Image:
         for col in range(2):
             x = start + col * (cell + gap)
             y = start + row * (cell + gap)
-            d.rounded_rectangle((x, y, x + cell, y + cell), radius=round(cell * 0.3), fill=(250, 250, 250, 255))
+            d.rounded_rectangle((x, y, x + cell, y + cell), radius=round(cell * 0.3), fill=(12, 12, 14, 255))
     return im.resize((size, size), Image.Resampling.LANCZOS)
 
 

@@ -3716,3 +3716,45 @@ body {
 :root[data-theme="dsdark"] .item-name {
   font-variant-numeric: tabular-nums;
 }
+
+/* 用户反馈：应用图标后的底板去掉，标题栏品牌标志按主题黑白反转 */
+.item-icon {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.item-card:hover .item-icon,
+.item-card.is-selected .item-icon {
+  border-color: transparent !important;
+  background: transparent !important;
+  transform: none !important;
+}
+
+.item-icon img {
+  filter: none !important;
+}
+
+:root[data-theme="light"] .titlebar-brand-mark,
+:root[data-theme="pet"] .titlebar-brand-mark,
+:root[data-theme="ai"] .titlebar-brand-mark,
+:root[data-theme="edu"] .titlebar-brand-mark,
+:root[data-theme="luxury"] .titlebar-brand-mark,
+:root[data-theme="saas"] .titlebar-brand-mark,
+:root[data-theme="day"] .titlebar-brand-mark,
+:root[data-theme="dslight"] .titlebar-brand-mark {
+  background: #ffffff;
+  color: #111111;
+  border-color: rgba(0, 0, 0, 0.08);
+  box-shadow: none;
+}
+
+:root[data-theme="dark"] .titlebar-brand-mark,
+:root[data-theme="night"] .titlebar-brand-mark,
+:root[data-theme="fintech"] .titlebar-brand-mark,
+:root[data-theme="dsdark"] .titlebar-brand-mark {
+  background: #000000;
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: none;
+}

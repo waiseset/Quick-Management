@@ -8,6 +8,7 @@ import type { Category } from "../types";
 import { useUi } from "../ui";
 import { cx, sameNameKey } from "../util";
 import { useContextMenu } from "./ContextMenu";
+import { IconGrid, IconPlus, IconStar } from "./Icons";
 
 /** 参考文档 A 列：收藏夹 / 全部 / 一级分类列表；A 列空白处右键只有「添加」 */
 export function Sidebar() {
@@ -140,7 +141,9 @@ export function Sidebar() {
           )}
           onClick={() => selectCategory(FAVORITES_CATEGORY_ID)}
         >
-          <span className="sidebar-mark sidebar-mark-star">★</span>
+          <span className="sidebar-mark sidebar-mark-star">
+            <IconStar size={14} filled />
+          </span>
           <span className="sidebar-label">收藏夹</span>
           <span className="sidebar-count">{favoritesCount}</span>
         </button>
@@ -153,12 +156,15 @@ export function Sidebar() {
           )}
           onClick={() => selectCategory(ALL_CATEGORY_ID)}
         >
-          <span className="sidebar-mark">▦</span>
+          <span className="sidebar-mark">
+            <IconGrid size={14} />
+          </span>
           <span className="sidebar-label">全部</span>
           <span className="sidebar-count">{totalCount}</span>
         </button>
 
         <div className="sidebar-divider" />
+        <span className="sidebar-section-label">分类</span>
 
         {categories.map((category) => (
           <div
@@ -186,7 +192,8 @@ export function Sidebar() {
       </nav>
 
       <button type="button" className="sidebar-add" onClick={requestCreate}>
-        ＋ 新建分类
+        <IconPlus size={13} />
+        <span>新建分类</span>
       </button>
     </aside>
   );
