@@ -1,7 +1,7 @@
 /** 与 Rust 侧 model.rs 一一对应的数据结构（通过 serde camelCase 序列化） */
 
 export type ItemKind = "app" | "url" | "file";
-export type Theme = "light" | "dark" | "pet" | "ai" | "edu" | "fintech" | "luxury" | "saas";
+export type Theme = "light" | "dark" | "pet" | "ai" | "edu" | "fintech" | "luxury" | "saas" | "day" | "night";
 
 /** 图标：base64 图像数据（svg 直接原样保存，交给浏览器渲染） */
 export interface IconData {

@@ -1,4 +1,4 @@
-# 快捷管理 3.3.9
+# 快捷管理 3.4.0
 
 Windows 桌面端的本地快捷方式管理器：把常用的**应用**、**网址**和**文件**分门别类收进一个窗口，  
 单击看描述、双击直接打开。所有数据都存在本地 JSON 里，不联网也能用。
@@ -17,12 +17,13 @@ Windows 桌面端的本地快捷方式管理器：把常用的**应用**、**网
 
 ## 主题
 
-左上角「快捷管理 → 主题」可切换 8 套外观，选择后写入 `settings.theme`，重启和导出/导入都会保留：
+左上角「快捷管理 → 主题」可切换 10 套外观，选择后写入 `settings.theme`，重启和导出/导入都会保留：
 
 - **基础**：浅色、深色
 - **模板**：宠物护理（奶油橙）、AI 对话（靛蓝）、在线教育（奶油绿 + 硬边）、加密金融（霓虹绿 + 网格）、奢华电商（米白衬线）、数据仪表盘（蓝紫）
+- **Unslop**：日间（暖纸墨）、夜间（炭黑墨砂）
 
-六套模板的配色参考 uupm.cc 的演示模板；布局、拖拽、右键菜单和数据完全共用，主题只覆盖 CSS 变量，不改变交互。
+六套模板的配色参考 uupm.cc 的演示模板；日间 / 夜间两套主题按 [unslop](https://github.com/heydamir/unslop) 的克制排版与单一强调色方法设计。布局、拖拽、右键菜单和数据完全共用，主题只覆盖 CSS 变量，不改变交互。
 
 - **命令面板（Ctrl+K）**：参考 DawnUI 的 Command Search，可直接搜索并打开条目，或切换到全部 / 收藏 / 主题 / 提醒 / 隐藏元素 / 数据管理 / 关于。
 - **筛选计数**：主视图头部提供「全部 / 收藏」两枚计数筛选，数据与侧栏保持一致，点击直接切换集合。
@@ -37,7 +38,7 @@ Windows 桌面端的本地快捷方式管理器：把常用的**应用**、**网
 ├─ index.html / package.json / tsconfig.json / vite.config.ts
 ├─ src/                        前端
 │  ├─ main.tsx / App.tsx       挂载、整体骨架、拖入文件处理、Esc 返回
-│  ├─ styles.css               设计令牌 + 8 套主题（浅色 / 深色 + 6 套模板）
+│  ├─ styles.css               设计令牌 + 10 套主题（浅色 / 深色 + 6 套模板 + 2 套 Unslop）
 │  ├─ types.ts                 与 Rust 侧一一对应的数据结构
 │  ├─ api.ts                   全部 Tauri 命令的封装（含浏览器降级）
 │  ├─ store.tsx                全局状态 reducer + 防抖自动保存 + 空子分类清理
@@ -48,7 +49,7 @@ Windows 桌面端的本地快捷方式管理器：把常用的**应用**、**网
 │     ├─ TitleBar.tsx          左上角菜单 + 描述区 + 搜索框 + 窗口按钮 + 命令面板入口
 │     ├─ CommandPalette.tsx    DawnUI 风格命令面板（Ctrl+K：命令与条目搜索）
 │     ├─ ContentHeader.tsx     主视图标题与「全部 / 收藏」筛选计数
-│     ├─ ThemeDialog.tsx       主题选择（浅色 / 深色 + 6 套模板）
+│     ├─ ThemeDialog.tsx       主题选择（浅色 / 深色 + 6 套模板 + 2 套 Unslop）
 │     ├─ Sidebar.tsx           A 列：收藏夹 / 全部 / 一级分类
 │     ├─ SubCategoryBar.tsx    椭圆二级分类（自动换行、只显示当前一级分类的）
 │     ├─ ItemGrid.tsx          条目网格（单击 / 双击 / 右键 / 拖拽 / 多选）
@@ -200,7 +201,7 @@ node .\node_modules\@tauri-apps\cli\tauri.js build
 | Esc 返回主视图、Enter 确定、Shift+Enter 换行   | `App.tsx`、`Modal.tsx`                                                               |
 | 数据管理：导出 / 导入 / 清空所有数据               | `DataView.tsx`                                                                      |
 | 路径检查（本次忽略 / 永久忽略）                   | `ReminderView.tsx` → `check_paths`                                                  |
-| 8 套主题（浅色/深色 + 6 套模板）与持久化        | `styles.css` 主题变量、`ThemeDialog.tsx`、`store.tsx` + `settings.theme`                                                      |
+| 10 套主题（浅色/深色 + 6 套模板 + 2 套 Unslop）与持久化        | `styles.css` 主题变量、`ThemeDialog.tsx`、`store.tsx` + `settings.theme`                                                      |
 | 内容区滚动条、窗口最小尺寸                       | `styles.css`、`tauri.conf.json`（最小 900×600）                                          |
 | 版本号与项目主页                            | `util.ts` 的 `APP_VERSION` / `PROJECT_URL`                                           |
 

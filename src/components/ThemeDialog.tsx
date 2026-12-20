@@ -1,12 +1,12 @@
 import type { Theme } from "../types";
 import { Modal } from "./Modal";
 
-/** 主题选择：基础外观 + 六套来自 uupm.cc 演示模板的配色。 */
+/** 主题选择：基础外观 + 六套来自 uupm.cc 演示模板的配色 + 两套遵循 unslop 的日/夜主题。 */
 interface ThemeOption {
   value: Theme;
   label: string;
   tag: string;
-  group: "基础" | "模板";
+  group: "基础" | "模板" | "Unslop";
   preview: string;
   dots: string[];
   ink: string;
@@ -85,6 +85,24 @@ const OPTIONS: ThemeOption[] = [
     dots: ["#3b82f6", "#7c3aed", "#22c55e"],
     ink: "#111827",
   },
+  {
+    value: "day",
+    label: "日间",
+    tag: "纸墨",
+    group: "Unslop",
+    preview: "#f2f0e9",
+    dots: ["#2f5d50", "#1e211d", "#d9d5ca"],
+    ink: "#1e211d",
+  },
+  {
+    value: "night",
+    label: "夜间",
+    tag: "墨炭",
+    group: "Unslop",
+    preview: "#111210",
+    dots: ["#c7a27a", "#f0ede3", "#2b2c27"],
+    ink: "#f0ede3",
+  },
 ];
 
 export function ThemeDialog({
@@ -151,11 +169,12 @@ export function ThemeDialog({
       }
     >
       <p className="dialog-description">
-        选择界面外观。模板配色参考 uupm.cc 的演示模板，所有主题共用同一套布局和交互。
+        选择界面外观。模板配色参考 uupm.cc 的演示模板；日间 / 夜间主题按 unslop 的克制排版与单一强调色设计，所有主题共用同一套布局和交互。
       </p>
       <div className="theme-grid">
         {renderGroup("基础")}
         {renderGroup("模板")}
+        {renderGroup("Unslop")}
       </div>
     </Modal>
   );
