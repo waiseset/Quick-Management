@@ -4026,3 +4026,41 @@ body {
 :root[data-theme="dsdark"] .sidebar-item.is-active::before {
   background: #242424;
 }
+
+/* 用户反馈：子分类“全部”胶囊仍显示蓝色，补齐 active-bg 的中性灰覆盖 */
+:root[data-theme="light"],
+:root[data-theme="pet"],
+:root[data-theme="ai"],
+:root[data-theme="edu"],
+:root[data-theme="luxury"],
+:root[data-theme="saas"],
+:root[data-theme="day"],
+:root[data-theme="dslight"] {
+  --active-bg: #ececec;
+}
+
+:root[data-theme="dark"],
+:root[data-theme="night"],
+:root[data-theme="fintech"],
+:root[data-theme="dsdark"] {
+  --active-bg: #343434;
+}
+
+/* 所有主题的筛选/子分类胶囊都用中性灰边框，避免残留蓝色描边 */
+:root[data-theme="light"] .chip.is-active,
+:root[data-theme="pet"] .chip.is-active,
+:root[data-theme="ai"] .chip.is-active,
+:root[data-theme="edu"] .chip.is-active,
+:root[data-theme="luxury"] .chip.is-active,
+:root[data-theme="saas"] .chip.is-active,
+:root[data-theme="day"] .chip.is-active,
+:root[data-theme="dslight"] .chip.is-active,
+:root[data-theme="dark"] .chip.is-active,
+:root[data-theme="night"] .chip.is-active,
+:root[data-theme="fintech"] .chip.is-active,
+:root[data-theme="dsdark"] .chip.is-active {
+  border-color: var(--accent-ring);
+  background: var(--active-bg);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
