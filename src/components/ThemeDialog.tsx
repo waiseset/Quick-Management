@@ -1,12 +1,12 @@
 import type { Theme } from "../types";
 import { Modal } from "./Modal";
 
-/** 主题选择：基础外观 + 六套来自 uupm.cc 演示模板的配色 + 两套遵循 unslop 的日/夜主题。 */
+/** 主题选择：基础外观 + 六套 uupm.cc 模板配色 + 两套 unslop 日/夜主题 + 两套 DeepSeek 平台风格主题。 */
 interface ThemeOption {
   value: Theme;
   label: string;
   tag: string;
-  group: "基础" | "模板" | "Unslop";
+  group: "基础" | "模板" | "Unslop" | "平台";
   preview: string;
   dots: string[];
   ink: string;
@@ -103,6 +103,24 @@ const OPTIONS: ThemeOption[] = [
     dots: ["#c7a27a", "#f0ede3", "#2b2c27"],
     ink: "#f0ede3",
   },
+  {
+    value: "dslight",
+    label: "平台浅色",
+    tag: "石墨",
+    group: "平台",
+    preview: "#f0f0f0",
+    dots: ["#4d6bfe", "#f08a3c", "#d9d9d9"],
+    ink: "#1f1f1f",
+  },
+  {
+    value: "dsdark",
+    label: "平台深色",
+    tag: "石墨",
+    group: "平台",
+    preview: "#202020",
+    dots: ["#4d6bfe", "#f08a3c", "#383838"],
+    ink: "#f0f0f0",
+  },
 ];
 
 export function ThemeDialog({
@@ -169,12 +187,13 @@ export function ThemeDialog({
       }
     >
       <p className="dialog-description">
-        选择界面外观。模板配色参考 uupm.cc 的演示模板；日间 / 夜间主题按 unslop 的克制排版与单一强调色设计，所有主题共用同一套布局和交互。
+        选择界面外观。模板配色参考 uupm.cc 的演示模板；日间 / 夜间按 unslop 的克制排版设计；平台浅色 / 深色参考 DeepSeek 用量页面的石墨灰与橙色图表强调色。所有主题共用同一套布局和交互。
       </p>
       <div className="theme-grid">
         {renderGroup("基础")}
         {renderGroup("模板")}
         {renderGroup("Unslop")}
+        {renderGroup("平台")}
       </div>
     </Modal>
   );

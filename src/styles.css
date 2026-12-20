@@ -3529,3 +3529,190 @@ body {
 :root[data-theme="night"] .item-name {
   font-variant-numeric: tabular-nums;
 }
+
+/* ============================== DeepSeek 平台风格：浅色 / 深色 ============================== */
+:root[data-theme="dslight"] {
+  --bg: #f8f8f8;
+  --surface: #f0f0f0;
+  --surface-soft: #f0f0f0;
+  --surface-hover: #e8e8e8;
+  --surface-raised: #f0f0f0;
+  --border: #e3e3e3;
+  --border-strong: #cfcfcf;
+  --text: #1f1f1f;
+  --text-soft: #4c4c4c;
+  --muted: #8a8a8a;
+  --accent: #4d6bfe;
+  --accent-hover: #3f5ce0;
+  --accent-soft: #e7ecff;
+  --accent-ring: #b8c5ff;
+  --accent-contrast: #ffffff;
+  --danger: #d9534f;
+  --danger-soft: #fbe9e8;
+  --star: #f08a3c;
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-card: none;
+  --scroll-thumb: #cecece;
+  --titlebar: rgba(248, 248, 248, 0.96);
+  --sidebar-bg: #f0f0f0;
+  --selection: rgba(77, 107, 254, 0.14);
+  --brand-gradient: var(--accent);
+  --primary-gradient: #1f1f1f;
+  --primary-shadow: none;
+  --title-gradient: none;
+  --title-color: var(--text);
+  --title-fill: var(--text);
+  --title-weight: 650;
+  --title-spacing: -0.02em;
+  --glow-a: transparent;
+  --glow-b: transparent;
+  --glow-c: transparent;
+  --app-grid: none;
+  --card-bg: var(--surface);
+  --card-border: transparent;
+  --card-radius: 14px;
+  --card-shadow: none;
+  --card-hover-bg: var(--surface-hover);
+  --card-hover-border: transparent;
+  --card-hover-shadow: none;
+  --icon-bg: #e8e8e8;
+  --icon-border: transparent;
+  --panel-bg: var(--surface);
+  --menu-bg: #ffffff;
+  --active-bg: #e8ebf3;
+  --active-bar: var(--accent);
+  --font-heading: "Segoe UI Variable Display", "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+
+:root[data-theme="dsdark"] {
+  --bg: #181818;
+  --surface: #202020;
+  --surface-soft: #282828;
+  --surface-hover: #303030;
+  --surface-raised: #242424;
+  --border: #333333;
+  --border-strong: #484848;
+  --text: #f0f0f0;
+  --text-soft: #b8b8b8;
+  --muted: #8a8a8a;
+  --accent: #4d6bfe;
+  --accent-hover: #627cff;
+  --accent-soft: #232c48;
+  --accent-ring: #6179df;
+  --accent-contrast: #1a1a1a;
+  --danger: #e06c75;
+  --danger-soft: #3a2224;
+  --star: #f08a3c;
+  --shadow: 0 16px 40px rgba(0, 0, 0, 0.36);
+  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-card: none;
+  --scroll-thumb: #4a4a4a;
+  --titlebar: rgba(24, 24, 24, 0.96);
+  --sidebar-bg: #101010;
+  --selection: rgba(77, 107, 254, 0.2);
+  --brand-gradient: var(--accent);
+  --primary-gradient: #f0f0f0;
+  --primary-shadow: none;
+  --title-gradient: none;
+  --title-color: var(--text);
+  --title-fill: var(--text);
+  --title-weight: 650;
+  --title-spacing: -0.02em;
+  --glow-a: transparent;
+  --glow-b: transparent;
+  --glow-c: transparent;
+  --app-grid: none;
+  --card-bg: var(--surface);
+  --card-border: transparent;
+  --card-radius: 14px;
+  --card-shadow: none;
+  --card-hover-bg: var(--surface-hover);
+  --card-hover-border: transparent;
+  --card-hover-shadow: none;
+  --icon-bg: #181818;
+  --icon-border: transparent;
+  --panel-bg: var(--surface);
+  --menu-bg: #242424;
+  --active-bg: #232a3d;
+  --active-bar: var(--accent);
+  --font-heading: "Segoe UI Variable Display", "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+:root[data-theme="dslight"] .app,
+:root[data-theme="dsdark"] .app {
+  background: var(--bg);
+}
+
+:root[data-theme="dslight"] .content::before,
+:root[data-theme="dsdark"] .content::before {
+  background: none;
+}
+
+:root[data-theme="dslight"] .titlebar,
+:root[data-theme="dsdark"] .titlebar {
+  backdrop-filter: none;
+}
+
+:root[data-theme="dslight"] .titlebar-brand-mark,
+:root[data-theme="dsdark"] .titlebar-brand-mark {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+:root[data-theme="dslight"] .content-eyebrow,
+:root[data-theme="dsdark"] .content-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
+:root[data-theme="dslight"] .content-title,
+:root[data-theme="dsdark"] .content-title {
+  font-weight: 650;
+}
+
+:root[data-theme="dslight"] .btn,
+:root[data-theme="dsdark"] .btn {
+  border-radius: 10px;
+}
+
+:root[data-theme="dslight"] .btn.btn-primary,
+:root[data-theme="dsdark"] .btn.btn-primary {
+  color: var(--accent-contrast);
+  box-shadow: none;
+}
+
+:root[data-theme="dslight"] .item-card,
+:root[data-theme="dsdark"] .item-card {
+  border-color: transparent;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+:root[data-theme="dslight"] .item-card:hover,
+:root[data-theme="dsdark"] .item-card:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+:root[data-theme="dslight"] .item-card:hover .item-icon,
+:root[data-theme="dsdark"] .item-card:hover .item-icon {
+  transform: none;
+}
+
+:root[data-theme="dslight"] .modal-backdrop,
+:root[data-theme="dsdark"] .modal-backdrop,
+:root[data-theme="dslight"] .dawn-palette-backdrop,
+:root[data-theme="dsdark"] .dawn-palette-backdrop {
+  backdrop-filter: none;
+}
+
+:root[data-theme="dslight"] .item-name,
+:root[data-theme="dsdark"] .item-name {
+  font-variant-numeric: tabular-nums;
+}

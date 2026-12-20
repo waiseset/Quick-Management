@@ -110,6 +110,8 @@ pub enum Theme {
     Saas,
     Day,
     Night,
+    Dslight,
+    Dsdark,
 }
 
 /// 隐藏区的解锁凭据：只保存哈希与盐，不保存明文
