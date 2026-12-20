@@ -3758,3 +3758,84 @@ body {
   border-color: rgba(255, 255, 255, 0.14);
   box-shadow: none;
 }
+
+/* 用户反馈：选中的侧栏项按主题反差 —— 浅色主题黑底白字，深色主题白底黑字 */
+:root[data-theme="light"] .sidebar-item.is-active,
+:root[data-theme="pet"] .sidebar-item.is-active,
+:root[data-theme="ai"] .sidebar-item.is-active,
+:root[data-theme="edu"] .sidebar-item.is-active,
+:root[data-theme="luxury"] .sidebar-item.is-active,
+:root[data-theme="saas"] .sidebar-item.is-active,
+:root[data-theme="day"] .sidebar-item.is-active,
+:root[data-theme="dslight"] .sidebar-item.is-active {
+  background: #111111;
+  color: #ffffff;
+  box-shadow: none;
+}
+
+:root[data-theme="light"] .sidebar-item.is-active .sidebar-mark,
+:root[data-theme="pet"] .sidebar-item.is-active .sidebar-mark,
+:root[data-theme="ai"] .sidebar-item.is-active .sidebar-mark,
+:root[data-theme="edu"] .sidebar-item.is-active .sidebar-mark,
+:root[data-theme="luxury"] .sidebar-item.is-active .sidebar-mark,
+:root[data-theme="saas"] .sidebar-item.is-active .sidebar-mark,
+:root[data-theme="day"] .sidebar-item.is-active .sidebar-mark,
+:root[data-theme="dslight"] .sidebar-item.is-active .sidebar-mark {
+  color: #ffffff;
+}
+
+:root[data-theme="light"] .sidebar-item.is-active .sidebar-count,
+:root[data-theme="pet"] .sidebar-item.is-active .sidebar-count,
+:root[data-theme="ai"] .sidebar-item.is-active .sidebar-count,
+:root[data-theme="edu"] .sidebar-item.is-active .sidebar-count,
+:root[data-theme="luxury"] .sidebar-item.is-active .sidebar-count,
+:root[data-theme="saas"] .sidebar-item.is-active .sidebar-count,
+:root[data-theme="day"] .sidebar-item.is-active .sidebar-count,
+:root[data-theme="dslight"] .sidebar-item.is-active .sidebar-count {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+:root[data-theme="light"] .sidebar-item.is-active::before,
+:root[data-theme="pet"] .sidebar-item.is-active::before,
+:root[data-theme="ai"] .sidebar-item.is-active::before,
+:root[data-theme="edu"] .sidebar-item.is-active::before,
+:root[data-theme="luxury"] .sidebar-item.is-active::before,
+:root[data-theme="saas"] .sidebar-item.is-active::before,
+:root[data-theme="day"] .sidebar-item.is-active::before,
+:root[data-theme="dslight"] .sidebar-item.is-active::before {
+  background: #ffffff;
+  box-shadow: none;
+}
+
+:root[data-theme="dark"] .sidebar-item.is-active,
+:root[data-theme="night"] .sidebar-item.is-active,
+:root[data-theme="fintech"] .sidebar-item.is-active,
+:root[data-theme="dsdark"] .sidebar-item.is-active {
+  background: #ffffff;
+  color: #111111;
+  box-shadow: none;
+}
+
+:root[data-theme="dark"] .sidebar-item.is-active .sidebar-mark,
+:root[data-theme="night"] .sidebar-item.is-active .sidebar-mark,
+:root[data-theme="fintech"] .sidebar-item.is-active .sidebar-mark,
+:root[data-theme="dsdark"] .sidebar-item.is-active .sidebar-mark {
+  color: #111111;
+}
+
+:root[data-theme="dark"] .sidebar-item.is-active .sidebar-count,
+:root[data-theme="night"] .sidebar-item.is-active .sidebar-count,
+:root[data-theme="fintech"] .sidebar-item.is-active .sidebar-count,
+:root[data-theme="dsdark"] .sidebar-item.is-active .sidebar-count {
+  background: rgba(0, 0, 0, 0.08);
+  color: #111111;
+}
+
+:root[data-theme="dark"] .sidebar-item.is-active::before,
+:root[data-theme="night"] .sidebar-item.is-active::before,
+:root[data-theme="fintech"] .sidebar-item.is-active::before,
+:root[data-theme="dsdark"] .sidebar-item.is-active::before {
+  background: #111111;
+  box-shadow: none;
+}
