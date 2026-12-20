@@ -3839,3 +3839,190 @@ body {
   background: #111111;
   box-shadow: none;
 }
+
+
+/* 用户反馈：把剩余的蓝色强调也统一成柔和的灰白/灰黑，降低纯白纯黑的刺眼感 */
+:root[data-theme="light"],
+:root[data-theme="pet"],
+:root[data-theme="ai"],
+:root[data-theme="edu"],
+:root[data-theme="luxury"],
+:root[data-theme="saas"],
+:root[data-theme="day"],
+:root[data-theme="dslight"] {
+  --accent: #3a3a3a;
+  --accent-hover: #262626;
+  --accent-soft: #ececec;
+  --accent-ring: #c4c4c4;
+  --accent-contrast: #f7f7f7;
+  --selection: rgba(0, 0, 0, 0.08);
+  --active-bar: #3a3a3a;
+  --brand-gradient: #3a3a3a;
+  --primary-gradient: #3a3a3a;
+  --primary-shadow: none;
+  --title-gradient: none;
+  --title-color: var(--text);
+  --title-fill: var(--text);
+  --card-bg: #f4f4f4;
+  --card-hover-bg: #fafafa;
+  --card-border: #e3e3e3;
+  --card-hover-border: #d0d0d0;
+  --card-shadow: none;
+  --card-hover-shadow: none;
+}
+
+:root[data-theme="dark"],
+:root[data-theme="night"],
+:root[data-theme="fintech"],
+:root[data-theme="dsdark"] {
+  --accent: #d2d2d2;
+  --accent-hover: #e8e8e8;
+  --accent-soft: rgba(255, 255, 255, 0.1);
+  --accent-ring: rgba(255, 255, 255, 0.34);
+  --accent-contrast: #242424;
+  --selection: rgba(255, 255, 255, 0.1);
+  --active-bar: #d2d2d2;
+  --brand-gradient: #d2d2d2;
+  --primary-gradient: #d2d2d2;
+  --primary-shadow: none;
+  --title-gradient: none;
+  --title-color: var(--text);
+  --title-fill: var(--text);
+  --card-bg: #282828;
+  --card-hover-bg: #323232;
+  --card-border: #383838;
+  --card-hover-border: #4d4d4d;
+  --card-shadow: none;
+  --card-hover-shadow: none;
+}
+
+:root[data-theme="light"] .btn.btn-primary,
+:root[data-theme="pet"] .btn.btn-primary,
+:root[data-theme="ai"] .btn.btn-primary,
+:root[data-theme="edu"] .btn.btn-primary,
+:root[data-theme="luxury"] .btn.btn-primary,
+:root[data-theme="saas"] .btn.btn-primary,
+:root[data-theme="day"] .btn.btn-primary,
+:root[data-theme="dslight"] .btn.btn-primary,
+:root[data-theme="dark"] .btn.btn-primary,
+:root[data-theme="night"] .btn.btn-primary,
+:root[data-theme="fintech"] .btn.btn-primary,
+:root[data-theme="dsdark"] .btn.btn-primary {
+  color: var(--accent-contrast);
+}
+
+:root[data-theme="light"] .item-card,
+:root[data-theme="pet"] .item-card,
+:root[data-theme="ai"] .item-card,
+:root[data-theme="edu"] .item-card,
+:root[data-theme="luxury"] .item-card,
+:root[data-theme="saas"] .item-card,
+:root[data-theme="day"] .item-card,
+:root[data-theme="dslight"] .item-card {
+  background: var(--card-bg);
+  border-color: var(--card-border);
+  box-shadow: none;
+}
+
+:root[data-theme="dark"] .item-card,
+:root[data-theme="night"] .item-card,
+:root[data-theme="fintech"] .item-card,
+:root[data-theme="dsdark"] .item-card {
+  background: var(--card-bg);
+  border-color: var(--card-border);
+  box-shadow: none;
+}
+
+:root[data-theme="light"] .item-card:hover,
+:root[data-theme="pet"] .item-card:hover,
+:root[data-theme="ai"] .item-card:hover,
+:root[data-theme="edu"] .item-card:hover,
+:root[data-theme="luxury"] .item-card:hover,
+:root[data-theme="saas"] .item-card:hover,
+:root[data-theme="day"] .item-card:hover,
+:root[data-theme="dslight"] .item-card:hover,
+:root[data-theme="dark"] .item-card:hover,
+:root[data-theme="night"] .item-card:hover,
+:root[data-theme="fintech"] .item-card:hover,
+:root[data-theme="dsdark"] .item-card:hover {
+  background: var(--card-hover-bg);
+  border-color: var(--card-hover-border);
+  box-shadow: none;
+}
+
+/* 侧栏选中项的黑白反转也柔和一点，不要纯黑纯白 */
+:root[data-theme="light"] .sidebar-item.is-active,
+:root[data-theme="pet"] .sidebar-item.is-active,
+:root[data-theme="ai"] .sidebar-item.is-active,
+:root[data-theme="edu"] .sidebar-item.is-active,
+:root[data-theme="luxury"] .sidebar-item.is-active,
+:root[data-theme="saas"] .sidebar-item.is-active,
+:root[data-theme="day"] .sidebar-item.is-active,
+:root[data-theme="dslight"] .sidebar-item.is-active {
+  background: #3a3a3a;
+  color: #f2f2f2;
+}
+
+:root[data-theme="light"] .sidebar-item.is-active .sidebar-mark,
+:root[data-theme="pet"] .sidebar-item.is-active .sidebar-mark,
+:root[data-theme="ai"] .sidebar-item.is-active .sidebar-mark,
+:root[data-theme="edu"] .sidebar-item.is-active .sidebar-mark,
+:root[data-theme="luxury"] .sidebar-item.is-active .sidebar-mark,
+:root[data-theme="saas"] .sidebar-item.is-active .sidebar-mark,
+:root[data-theme="day"] .sidebar-item.is-active .sidebar-mark,
+:root[data-theme="dslight"] .sidebar-item.is-active .sidebar-mark {
+  color: #f2f2f2;
+}
+
+:root[data-theme="light"] .sidebar-item.is-active .sidebar-count,
+:root[data-theme="pet"] .sidebar-item.is-active .sidebar-count,
+:root[data-theme="ai"] .sidebar-item.is-active .sidebar-count,
+:root[data-theme="edu"] .sidebar-item.is-active .sidebar-count,
+:root[data-theme="luxury"] .sidebar-item.is-active .sidebar-count,
+:root[data-theme="saas"] .sidebar-item.is-active .sidebar-count,
+:root[data-theme="day"] .sidebar-item.is-active .sidebar-count,
+:root[data-theme="dslight"] .sidebar-item.is-active .sidebar-count {
+  background: rgba(255, 255, 255, 0.16);
+  color: #f2f2f2;
+}
+
+:root[data-theme="light"] .sidebar-item.is-active::before,
+:root[data-theme="pet"] .sidebar-item.is-active::before,
+:root[data-theme="ai"] .sidebar-item.is-active::before,
+:root[data-theme="edu"] .sidebar-item.is-active::before,
+:root[data-theme="luxury"] .sidebar-item.is-active::before,
+:root[data-theme="saas"] .sidebar-item.is-active::before,
+:root[data-theme="day"] .sidebar-item.is-active::before,
+:root[data-theme="dslight"] .sidebar-item.is-active::before {
+  background: #f2f2f2;
+}
+
+:root[data-theme="dark"] .sidebar-item.is-active,
+:root[data-theme="night"] .sidebar-item.is-active,
+:root[data-theme="fintech"] .sidebar-item.is-active,
+:root[data-theme="dsdark"] .sidebar-item.is-active {
+  background: #e2e2e2;
+  color: #242424;
+}
+
+:root[data-theme="dark"] .sidebar-item.is-active .sidebar-mark,
+:root[data-theme="night"] .sidebar-item.is-active .sidebar-mark,
+:root[data-theme="fintech"] .sidebar-item.is-active .sidebar-mark,
+:root[data-theme="dsdark"] .sidebar-item.is-active .sidebar-mark {
+  color: #242424;
+}
+
+:root[data-theme="dark"] .sidebar-item.is-active .sidebar-count,
+:root[data-theme="night"] .sidebar-item.is-active .sidebar-count,
+:root[data-theme="fintech"] .sidebar-item.is-active .sidebar-count,
+:root[data-theme="dsdark"] .sidebar-item.is-active .sidebar-count {
+  background: rgba(0, 0, 0, 0.1);
+  color: #242424;
+}
+
+:root[data-theme="dark"] .sidebar-item.is-active::before,
+:root[data-theme="night"] .sidebar-item.is-active::before,
+:root[data-theme="fintech"] .sidebar-item.is-active::before,
+:root[data-theme="dsdark"] .sidebar-item.is-active::before {
+  background: #242424;
+}
