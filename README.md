@@ -1,142 +1,226 @@
-# 快捷管理 3.3.8
+# 快捷管理 3.3.9
 
-Windows 桌面端的**本地快捷方式管理器**：把常用的应用、网址和文件分门别类收进一个窗口，单击看描述、双击直接打开。
-全部数据都存在本地 JSON 里，不联网也能用。
+Windows 桌面端的本地快捷方式管理器：把常用的**应用**、**网址**和**文件**分门别类收进一个窗口，  
+单击看描述、双击直接打开。所有数据都存在本地 JSON 里，不联网也能用。
 
-> 界面按参考文档的四个页面实现：主页面 / 提醒页 / 数据管理页 / 关于。
-> 左上角标题菜单、右上角窗口按钮、左侧分类栏、椭圆二级分类、条目网格的位置均与文档一致。
-
-## 下载
-
-| 版本 | 文件 | 说明 |
-| --- | --- | --- |
-| 安装版 | [`快捷管理_3.3.8_x64-setup.exe`](./docs/releases/快捷管理_3.3.8_x64-setup.exe) | 双击按向导安装，装到当前用户目录，**不需要管理员权限**；会创建开始菜单与桌面快捷方式 |
-| 便携版 | [`快捷管理-便携版-3.3.8.zip`](./docs/releases/快捷管理-便携版-3.3.8.zip) | 解压即用，数据写在程序旁边的 `data\` 目录，可放 U 盘随身携带 |
-
-系统要求：Windows 10 / 11（依赖系统自带的 WebView2 运行时，一般无需额外安装）。
-
-项目主页：<https://github.com/waiseset/Quick-Management>
-在线介绍页：<https://waiseset.github.io/Quick-Management/>（由本仓库 `docs/` 发布）
-
-## 功能
-
-- **三种条目**：**应用**、**网址**，以及任意**文件**（用系统默认程序打开，自动取系统图标）。
-- **添加入口**：点「添加」逐步填写，或**直接从资源管理器把文件拖进窗口**；拖入 `.url`（Internet 快捷方式）则自动转成网址条目、名称取域名。
-- **`.lnk` 快捷方式「能直开才直开」**：目标就是一个普通程序时自动定位到真实文件；而**带启动参数、自定义起始位置、需要管理员权限、或指向应用商店应用**的快捷方式会原样保留 `.lnk`，交给系统按快捷方式启动 —— Steam 游戏、UWP 应用、`cmd /c xxx.bat`、`javaw -jar xxx.jar` 这类才不会「点了没反应」或「起来了但用不了」。
-- **分类与二级分类**：自定义一级分类 + 椭圆胶囊式的二级分类，都支持添加、重命名、删除、拖拽排序；删除时会先问清下面的条目怎么处理。**一个条目可以同时属于多个分类和多个二级分类**，编辑时都是点选胶囊即可。
-- **多分类归属**：「添加到…」把条目**复制一份**到指定分类，可同时勾选多个二级分类；原条目保持不动。
-- **空子分类自动收拾**：没有任何条目的二级分类不显示；手动创建但一直没放东西的，下次打开应用会自动清理。
-- **重名会先问一句**：添加的条目名字已经存在时，会弹出对比弹窗（已有的和即将新增的并排显示），可以用「显示详情」展开描述与完整路径，确认后才真正加入。
-- **聚合位置同名只显示一条**：「全部」「收藏夹」「隐藏的元素」和搜索结果里，同名的条目只列出一条；具体一级分类内照实显示，不丢信息。
-- **收藏优先**：在「全部」、普通分类和搜索结果里，收藏条目会自动排到最上方；收藏夹与隐藏页仍按原有顺序显示，拖拽排序不受影响。
-- **单实例**：快捷管理已经在运行时，再次双击只会把已有窗口恢复并置顶，不会再开第二个进程。
-- **隐藏页 / 收藏夹也能直接加**：在这两个页面右键空白处就有「添加 / 批量添加应用… / 粘贴」；从资源管理器拖文件进来也落在当前页面 —— 隐藏区里就是隐藏条目，收藏夹里就是收藏条目，不会跳到别处。
-- **搜索**：标题栏搜索框按**名称或描述**过滤，跨全部分类查找；按 `Ctrl+F` 随时把焦点交给搜索框（系统自带的查找栏已关闭，所以搜的是全部条目而不只是屏幕上看得见的那些）。
-- **多选**：`Ctrl+左键` 逐个加选或取消，`Shift+左键` 成片选中；复制、剪切、隐藏、删除、收藏一次性作用于整批。批量添加应用时文件对话框本身也支持多选。
-- **条目操作**：单击显示描述、双击打开、点空白取消选中；右键菜单按 Windows 习惯排列（打开 / 打开所在文件夹 / 添加到… / 剪切 / 复制 / 收藏 / 隐藏 / 更改图标 / 重命名 / 属性 / 删除），空白处右键可「添加」「批量添加应用」「粘贴」，也支持 `Ctrl+C / X / V`。
-- **密码隐藏区**：把条目隐藏起来，从所有常规视图消失；点左上角菜单的「隐藏的元素」查看，进入需要密码（**图案 / 数字 / 混合**，首次进入时自选）。数字密码是手机锁屏样式的键盘。密码只保存哈希与随机盐，不存明文。解锁后的操作与主界面**完全一致**：单击看描述、`Ctrl / Shift` 多选、右键菜单、`Ctrl+C / X / V`、拖拽排序、`F2` 重命名、`Delete` 删除。
-- **图标自动提取**：添加应用自动取 exe 的系统图标（会裁掉多余透明留白，避免显示得很小），添加网址自动抓取网站图标；也可随时换成任意本地图片。图标选择支持 **SVG 矢量格式**，缩放不模糊；网址图标抓取失败时只提示「暂时无法获取网站图标」，不会误报网址无法访问。
-- **键盘操作**：`Esc` 从任意页面返回主视图，`Enter` 确定 / 保存，`Shift+Enter` 在描述里换行。
-- **拖拽排序**：条目、分类、子分类都能拖动调整顺序。
-- **数据管理**：一键导出 / 导入全部数据（列表、图标、名称、描述、路径、收藏、忽略状态、主题、分类结构与排序），也可清空所有数据重来。
-- **路径失效提醒**：自动检查应用与文件条目的路径是否存在，列出找不到的，可「本次忽略」「永久忽略」，也可以直接**删除条目**（确认后只移除快捷管理中的记录，不动磁盘文件）。
-- **右键刷新**：主视图与隐藏页的空白处右键菜单里有「刷新」，重新读一遍磁盘上的数据（外部改过 `data.json` 时用得上）。
-- **以管理员身份运行时会提示**：这种情况下 Windows 会拦掉「从资源管理器拖文件进来」（鼠标变禁止图标），启动时给一句说明，避免误以为是程序坏了。应用本身不需要管理员权限。
-- **8 套主题**：浅色、深色，以及宠物护理、AI 对话、在线教育、加密金融、奢华电商、数据仪表盘 6 套模板配色；左上角「快捷管理 → 主题」切换，选择记住并随导出数据一起带走。
-- **系统原生对话框**：选择 exe、文件、图片、导入、导出都走系统文件对话框，不需要手输路径。
-
-## 数据存放位置
-
-| 版本 | 位置 |
-| --- | --- |
-| 安装版 | `%APPDATA%\com.waiseset.quickmanage\data.json` |
-| 便携版 | 程序目录下的 `data\data.json`（由同目录的 `portable.txt` 触发） |
-
-两者都是单个 JSON 文件，导入导出的就是它。数据文件损坏时会留档为 `data.corrupt-<时间戳>.json`，不会被静默覆盖。
-
-旧版本的数据可以直接使用 —— 早期一个条目只能属于一个二级分类，加载时会自动转成数组形式。
-
-## 从源码构建
-
-需要 Node.js 18+、Rust 稳定版工具链、以及 MSVC 生成工具（Windows）。
-
-```bash
-npm install
-
-# 开发（热更新）
-npm run tauri dev
-
-# 打包：产出 NSIS 安装包与可执行文件
-npm run tauri build
-```
-
-产物位置：
-
-- 可执行文件：`src-tauri/target/release/quick-manage.exe`
-- 安装包：`src-tauri/target/release/bundle/nsis/快捷管理_3.3.8_x64-setup.exe`
-
-**自制便携版**：把 `quick-manage.exe` 与一个空的 `portable.txt` 放进同一个目录即可 ——
-程序检测到该标记后会把数据写到旁边的 `data\` 里，不再使用 `%APPDATA%`。
-
-### 关于 Cargo 镜像
-
-仓库里有两份 `.cargo/config.toml`（根目录与 `src-tauri/`），把 crates.io 指向
-[rsproxy](https://rsproxy.cn) 稀疏镜像；如果你的网络访问 crates.io 正常，删掉这两个文件即可回到官方源。
-
-### 版本号约定
-
-`tauri.conf.json` 与 `Cargo.toml` 里的版本必须是三段式 semver（Tauri 会校验），
-所以构建出来的安装包默认叫 `快捷管理_3.3.8_x64-setup.exe`；
-**发布时统一改成 X.X（或补丁版 X.X.Y）形式**（`快捷管理_3.3.8_x64-setup.exe`、`快捷管理-便携版-3.3.8.zip`），界面上显示的是 `3.3.8`。
+界面严格按 `参考文档.xlsx` 的页面结构实现（主页面 / 提醒页 / 数据管理页 / 详情页），  
+左上角标题、右上角窗口按钮、A 列分类栏、椭圆二级分类、条目网格的位置均与文档一致。
 
 ## 技术栈
 
-| 层 | 选型 |
-| --- | --- |
-| 外壳 | Tauri 2（无边框窗口 + 自绘标题栏，NSIS 打包） |
-| 前端 | React 19 + TypeScript + Vite |
-| 后端 | Rust：`ShellExecuteW` 打开、`explorer /select` 定位、`IShellItemImageFactory` 提取系统图标、`IShellLink` 解析快捷方式、`ureq` 抓取网站图标、`sha2` 计算密码哈希 |
-| 存储 | 单个 JSON 文件（图标以 base64 内嵌） |
+| 层  | 选型                                                                          |
+| -- | --------------------------------------------------------------------------- |
+| 外壳 | Tauri 2（`decorations: false` 自绘标题栏，NSIS 打包）                                 |
+| 前端 | React 19 + TypeScript + Vite                                                |
+| 后端 | Rust：系统调用、本地文件读写、图标处理、密码哈希                                                  |
+| 存储 | 单个 JSON 文件 `%APPDATA%\com.waiseset.quickmanage\data.json`（便携版在程序旁的 `data\`） |
+
+## 主题
+
+左上角「快捷管理 → 主题」可切换 8 套外观，选择后写入 `settings.theme`，重启和导出/导入都会保留：
+
+- **基础**：浅色、深色
+- **模板**：宠物护理（奶油橙）、AI 对话（靛蓝）、在线教育（奶油绿 + 硬边）、加密金融（霓虹绿 + 网格）、奢华电商（米白衬线）、数据仪表盘（蓝紫）
+
+六套模板的配色参考 uupm.cc 的演示模板；布局、拖拽、右键菜单和数据完全共用，主题只覆盖 CSS 变量，不改变交互。
+
+- **命令面板（Ctrl+K）**：参考 DawnUI 的 Command Search，可直接搜索并打开条目，或切换到全部 / 收藏 / 主题 / 提醒 / 隐藏元素 / 数据管理 / 关于。
+- **筛选计数**：主视图头部提供「全部 / 收藏」两枚计数筛选，数据与侧栏保持一致，点击直接切换集合。
+- **收藏反馈**：收藏星使用 DawnUI 风格的弹入动画，所有主题下统一适配。
+- **黑白图标**：应用图标重设计为黑底白色 2×2 圆角格，包含所有 Tauri 图标尺寸与多尺寸 `.ico`。
+- 参考 DawnUI 的模式与配色，见 `THIRD_PARTY_NOTICES.md`。
 
 ## 目录结构
 
 ```
 .
-├─ src/                     前端（React + TS）
-│  ├─ components/           ItemCard（条目卡片，主视图与隐藏页共用）/ TitleBar /
-│  │                        Sidebar / SubCategoryBar / ItemGrid / ItemEditor /
-│  │                        AddToDialog / ContextMenu / Modal / VaultView /
-│  │                        PatternLock / NumberPad / 各视图页
-│  ├─ store.tsx             全局状态（reducer + 防抖自动保存 + 空子分类清理）
-│  ├─ api.ts                全部 Tauri 命令的封装
-│  ├─ drag.ts               指针事件实现的排序拖拽
-│  └─ styles.css            设计令牌 + 浅色 / 深色两套变量
-├─ src-tauri/               Rust 后端
-│  └─ src/
-│     ├─ model.rs           数据结构（含旧数据兼容）
-│     ├─ storage.rs         JSON 读写、导入导出、便携模式判定
-│     ├─ shortcut.rs        .lnk / .url 解析
-│     ├─ winapi.rs          ShellExecuteW / explorer /select / 系统图标提取与裁边
-│     ├─ favicon.rs         抓取网页图标
-│     └─ commands.rs        暴露给前端的命令
-└─ docs/                    GitHub Pages（介绍页 + 发布物）
+├─ index.html / package.json / tsconfig.json / vite.config.ts
+├─ src/                        前端
+│  ├─ main.tsx / App.tsx       挂载、整体骨架、拖入文件处理、Esc 返回
+│  ├─ styles.css               设计令牌 + 8 套主题（浅色 / 深色 + 6 套模板）
+│  ├─ types.ts                 与 Rust 侧一一对应的数据结构
+│  ├─ api.ts                   全部 Tauri 命令的封装（含浏览器降级）
+│  ├─ store.tsx                全局状态 reducer + 防抖自动保存 + 空子分类清理
+│  ├─ ui.tsx                   全局弹窗宿主（输入 / 确认 / 选择）
+│  ├─ drag.ts                  指针事件实现的排序拖拽
+│  ├─ util.ts / demo.ts        常量与工具函数 / 浏览器预览用演示数据
+│  └─ components/
+│     ├─ TitleBar.tsx          左上角菜单 + 描述区 + 搜索框 + 窗口按钮 + 命令面板入口
+│     ├─ CommandPalette.tsx    DawnUI 风格命令面板（Ctrl+K：命令与条目搜索）
+│     ├─ ContentHeader.tsx     主视图标题与「全部 / 收藏」筛选计数
+│     ├─ ThemeDialog.tsx       主题选择（浅色 / 深色 + 6 套模板）
+│     ├─ Sidebar.tsx           A 列：收藏夹 / 全部 / 一级分类
+│     ├─ SubCategoryBar.tsx    椭圆二级分类（自动换行、只显示当前一级分类的）
+│     ├─ ItemGrid.tsx          条目网格（单击 / 双击 / 右键 / 拖拽 / 多选）
+│     ├─ ItemEditor.tsx        条目编辑（类型 / 图标 / 分类）与「更改图标」
+│     ├─ AddToDialog.tsx       「添加到…」：复制一份到指定分类
+│     ├─ ContextMenu.tsx       全局右键菜单（支持分隔线）
+│     ├─ Modal.tsx             弹窗基座（Esc 关闭 / Enter 确定 / Shift+Enter 换行）
+│     ├─ VaultView.tsx         隐藏的元素：设置 / 解锁 / 管理
+│     ├─ PatternLock.tsx       3×3 图案锁
+│     ├─ NumberPad.tsx         手机锁屏样式的数字键盘
+│     └─ ReminderView.tsx / DataView.tsx / AboutView.tsx
+├─ Github/                     要上传到仓库的内容（源码副本 + 发布物 + Pages）
+└─ src-tauri/                  Rust 后端
+   ├─ tauri.conf.json / capabilities/default.json
+   ├─ icons/                   应用图标（含多尺寸 icon.ico）
+   └─ src/
+      ├─ main.rs / lib.rs      入口、命令注册、窗口拖放事件
+      ├─ model.rs              数据结构（含旧数据兼容）
+      ├─ storage.rs            JSON 读写、导入导出、便携模式判定
+      ├─ shortcut.rs           .lnk / .url 解析
+      ├─ winapi.rs             ShellExecuteW / explorer /select / 系统图标提取与裁边
+      ├─ favicon.rs            抓取网页图标
+      └─ commands.rs           暴露给前端的命令
 ```
 
-## 部署说明（GitHub Pages）
+## 运行与打包
 
-介绍页发布的是仓库里的 **`docs/` 目录**，需要在仓库设置里指定一次：
+> **重要**：这台机器的系统 npm（`D:\app\nodejs`）是坏的 —— `npm` 会抛  
+> `Class extends value undefined is not a constructor or null`。原因是 npm 自带的  
+> `minipass-flush` 目录下残留了旧版 `minipass@3.3.6`（它需要 `^7`），  
+> 而当前用户对 `D:\app\nodejs` 只有读取权限，改不动。
+>
+> 所以下面的命令都**直接调用 node 执行 Vite / Tauri CLI**，不经过 npm。  
+> 想彻底修好 npm，见文末「修复系统 npm」。
 
-1. 打开 **Settings → Pages → Build and deployment**
-2. **Source** 选 `Deploy from a branch`
-3. **Branch** 选 `main`，目录选 **`/docs`** —— 不要选 `/ (root)`
-4. 保存后等 1–2 分钟，访问 <https://waiseset.github.io/Quick-Management/>
+### 1. 安装依赖（只需一次）
 
-> **为什么不能选根目录**：仓库根的 `index.html` 是 Vite 的源码入口，
-> 内容只有一个空的 `<div id="root"></div>` 和一句 `<script type="module" src="/src/main.tsx">`，
-> 它必须经构建才能变成界面。Pages 直接发布它会得到一个空白页（标题却是「快捷管理」，很容易误判）。
-> 如果看到空白，先确认 URL 是不是 `.../Quick-Management/docs/index.html` —— 那个地址能打开就说明页面本身没问题。
+```powershell
+# 用 Node 自带的 corepack 拉一个干净的 npm 来装依赖
+node "D:\app\nodejs\node_modules\corepack\dist\corepack.js" npm install
+```
 
-## 开发者
+### 2. 开发模式（热更新）
 
-- 项目主页：<https://github.com/waiseset/Quick-Management>
-- 开发者：waiseset
+```powershell
+# 终端 A：前端 dev server（1420 端口）
+node .\node_modules\vite\bin\vite.js dev
+
+# 终端 B：启动 Tauri 窗口（会自动连上 1420）
+node .\node_modules\@tauri-apps\cli\tauri.js dev
+```
+
+只想看界面（不进 Tauri、不读本地数据）时，可以在浏览器里打开  
+`http://localhost:1420/?demo=1`，会用内置演示数据渲染完整界面。
+
+### 3. 打包成 .exe
+
+```powershell
+node .\node_modules\@tauri-apps\cli\tauri.js build
+```
+
+产物位置：
+
+- 安装包：`src-tauri\target\release\bundle\nsis\快捷管理_3.3.1_x64-setup.exe`
+- 免安装可执行文件：`src-tauri\target\release\quick-manage.exe`
+
+**自制便携版**：把 `quick-manage.exe` 与一个 `portable.txt` 放进同一个目录即可 ——  
+程序检测到该标记后会把数据写到旁边的 `data\` 里，不再使用 `%APPDATA%`。
+
+### 关于 Cargo 镜像
+
+仓库里有**两份** `.cargo/config.toml`（根目录与 `src-tauri/`，内容相同），把 crates.io 指向  
+[rsproxy](https://rsproxy.cn) 稀疏镜像：本机直连 crates.io 索引单次请求要 5–11 秒，  
+换镜像后约 200 ms。如果所在网络访问官方源正常，删掉这两个文件即可回到 crates.io。
+
+### 打包相关的两个小设定
+
+- `productName` 是中文「快捷管理」，而 `mainBinaryName` 保持 ASCII 的 `quick-manage`：  
+  这样安装包与快捷方式显示中文名，同时不依赖 cargo 处理非 ASCII 的二进制名。
+- `beforeDevCommand` / `beforeBuildCommand` 直接调 `node ./node_modules/vite/bin/vite.js`，  
+  而不是 `npm run dev` —— 原因见上面那段 npm 损坏说明。
+- **版本号**：`tauri.conf.json` / `Cargo.toml` 必须是三段式 semver（Tauri 会校验，  
+  写 `3.3.1` 会直接构建失败），所以构建产物默认是 `快捷管理_3.3.1_x64-setup.exe`；  
+  **发布物与 tag 里的版本号统一用 X.X（补丁版用 X.X.Y）**（`快捷管理_3.3.1_x64-setup.exe`、`快捷管理-便携版-3.3.1.zip`），  
+  界面上显示的是 `3.3.1`（`util.ts` 的 `APP_VERSION`）。
+
+## 数据与导入导出
+
+数据只有一个 JSON 文件，图标以 base64 内嵌：
+
+```jsonc
+{
+  "version": 1,
+  "categories": [                      // 分类结构 + 排序
+    { "id": "...", "name": "开发工具", "order": 0,
+      "subcategories": [ { "id": "...", "name": "编辑器", "order": 0 } ] }
+  ],
+  "items": [                           // 条目
+    {
+      "id": "...", "name": "VS Code", "description": "……",
+      "kind": "app",                   // app | url | file
+      "target": "C:\\...\\Code.exe",   // 应用的路径 / 网址 / 文件路径
+      "categoryId": "...",
+      "subcategoryIds": ["..."],       // 可同时属于多个二级分类
+      "favorite": true,
+      "hidden": false,                 // 隐藏后只出现在「隐藏的元素」
+      "icon": { "mime": "image/png", "data": "<base64>" },
+      "order": 0, "createdAt": 1700000000000
+    }
+  ],
+  "settings": {
+    "theme": "light",                  // light | dark
+    "permanentlyIgnored": ["..."],     // 路径检查里永久忽略的条目 id
+    "vault": null                      // 隐藏区密码：{ kind, hash, salt }，只存哈希
+  }
+}
+```
+
+- 旧数据能直接读：早期版本一个条目只有一个 `subcategoryId`（字符串），  
+  加载时会自动归一成 `subcategoryIds` 数组。
+- 「备份 → 导出」「恢复 → 导入」都会自动弹出系统文件对话框，导出的就是上面这份 JSON。
+- 「清空 → 清空所有数据」会删除全部分类、子分类、条目、忽略记录**以及隐藏区密码**，执行前有二次确认。
+- 所有会用到本地文件/目录的操作（选 exe、选文件、选图片、导入、导出）都走系统原生对话框。
+- 数据文件损坏时不会被静默覆盖，而是留档为 `data.corrupt-<时间戳>.json`。
+
+## 功能对照
+
+| 功能                                  | 实现位置                                                                                |
+| ----------------------------------- | ----------------------------------------------------------------------------------- |
+| 单击显示描述、双击打开、点空白取消选中                 | `ItemCard.tsx`、`TitleBar.tsx`（主视图与隐藏页共用同一张卡片）                                     |
+| 三种条目：应用 / 网址 / 文件                   | `ItemEditor.tsx`、`model.rs` 的 `ItemKind`                                            |
+| 收藏夹只显示已收藏、右上角小星星                    | `store.tsx` 的 `visibleItems` / `ItemGrid.tsx`                                       |
+| 多选：Ctrl+左键切换、Shift+左键范围             | `store.tsx` 的 `selectItem`、`ItemGrid.tsx`                                           |
+| 左上角菜单：提醒 / 隐藏的元素 / 数据管理 / 主题 / 关于 | `TitleBar.tsx`、`ThemeDialog.tsx`                                                                      |
+| 搜索名称或描述（跨分类，`Ctrl+F` 聚焦）                        | `TitleBar.tsx`、`store.tsx`                                                          |
+| 二级分类只属于其一级分类，空的不显示、重启清理              | `App.tsx`、`SubCategoryBar.tsx`、`store.tsx`                                          |
+| 「全部」「收藏夹」不显示二级分类，胶囊不跨分类合并（按 id 筛选）                 | `SubCategoryBar.tsx`                                                                |
+| 右键菜单（仿 Windows 顺序，含分隔线）             | `ItemCard.tsx`                                                                      |
+| 「添加到…」复制一份到指定分类（可多选二级分类）            | `AddToDialog.tsx`                                                                   |
+| 「重命名」只改名、「属性」改全部                    | `ItemCard.tsx`、`ItemEditor.tsx`                                                     |
+| 隐藏元素 + 密码保护（图案 / 数字 / 混合）           | `VaultView.tsx`、`PatternLock.tsx`、`NumberPad.tsx`（解锁后与主视图一致）                     |
+| 添加重名条目时弹窗对比（可显示详情）                | `addItem.tsx`、`NameConflictDialog.tsx`                                             |
+| 隐藏页 / 收藏夹就地添加（右键、拖入、粘贴）            | `VaultView.tsx`、`ItemCard.tsx`、`App.tsx`                                           |
+| 数字键盘为手机锁屏样式                         | `NumberPad.tsx`                                                                     |
+| 拖入文件添加条目、.lnk 定位真实目标、.url 转网址       | `App.tsx`、`shortcut.rs`                                                             |
+| 拖拽排序（条目 / 分类 / 子分类，指针事件实现）          | `drag.ts`                                                                           |
+| 系统调用                                | `winapi.rs`（ShellExecuteW、`explorer /select`、`IShellItemImageFactory`）、`favicon.rs` |
+| 图标透明留白自动裁剪                          | `winapi.rs` 的 `trim_transparent`                                                    |
+| Esc 返回主视图、Enter 确定、Shift+Enter 换行   | `App.tsx`、`Modal.tsx`                                                               |
+| 数据管理：导出 / 导入 / 清空所有数据               | `DataView.tsx`                                                                      |
+| 路径检查（本次忽略 / 永久忽略）                   | `ReminderView.tsx` → `check_paths`                                                  |
+| 8 套主题（浅色/深色 + 6 套模板）与持久化        | `styles.css` 主题变量、`ThemeDialog.tsx`、`store.tsx` + `settings.theme`                                                      |
+| 内容区滚动条、窗口最小尺寸                       | `styles.css`、`tauri.conf.json`（最小 900×600）                                          |
+| 版本号与项目主页                            | `util.ts` 的 `APP_VERSION` / `PROJECT_URL`                                           |
+
+## 修复系统 npm（可选，需要管理员）
+
+```powershell
+# 管理员身份打开 PowerShell 后执行：清掉三处残留的旧版 minipass
+foreach ($p in @("minipass-flush","minipass-pipeline","minipass-sized")) {
+  Remove-Item -Recurse -Force "D:\app\nodejs\node_modules\npm\node_modules\$p\node_modules\minipass"
+}
+npm --version   # 正常应输出 11.x
+```
+
+修好后即可改用常规命令：`npm install`、`npm run dev`、`npm run tauri build`。
+
+## 已知限制
+
+- 路径检查只针对「应用」与「文件」条目，网址条目不做连通性检查。
+- 网页图标取的是站点声明的图标（优先 apple-touch-icon），少数只提供 SVG 的站点会直接保存 SVG。
+- 浏览器预览模式（`?demo=1`）下无法读写本地文件、提取图标与校验密码。
+- 隐藏区密码只保存哈希与随机盐，**忘记后无法找回**，只能删数据文件重来。
+- 从资源管理器拖入文件依赖 Tauri 的系统拖放（`dragDropEnabled: true`），  
+  因此排序拖拽是自实现的指针事件版本，而非 HTML5 drag & drop。

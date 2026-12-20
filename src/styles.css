@@ -3106,3 +3106,240 @@ body {
 :root[data-theme="saas"] .content-title {
   font-size: 28px;
 }
+
+/* DawnUI 适配：命令面板 / 筛选计数 / 收藏书签反馈 */
+.titlebar-brand-mark {
+  background: #0c0c0e;
+  color: #fafafa;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 5px 14px rgba(0, 0, 0, 0.22);
+}
+
+.titlebar-brand-mark .brand-tile {
+  fill: currentColor;
+}
+
+.dawn-palette-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 12vh 24px 24px;
+  background: rgba(4, 8, 18, 0.42);
+  backdrop-filter: blur(4px);
+  animation: fade 0.12s ease-out;
+}
+
+.dawn-palette {
+  width: min(600px, 100%);
+  max-height: min(68vh, 560px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  background: var(--menu-bg);
+  color: var(--text);
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.32),
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+  animation: dawn-palette-in 0.16s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.dawn-palette-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 15px;
+  border-bottom: 1px solid var(--border);
+  color: var(--accent);
+}
+
+.dawn-palette-input input {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+}
+
+.dawn-palette-input input::placeholder {
+  color: var(--muted);
+}
+
+.dawn-palette-hint {
+  color: var(--muted);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.dawn-palette-list {
+  overflow: auto;
+  padding: 6px;
+}
+
+.dawn-palette-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 11px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-soft);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.dawn-palette-row.is-active,
+.dawn-palette-row:hover {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+.dawn-palette-row-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dawn-palette-row-label {
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dawn-palette-row-hint {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dawn-palette-row-kind {
+  flex: none;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.dawn-palette-empty {
+  margin: 0;
+  padding: 26px 12px;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+.content-filter-counts {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-soft);
+}
+
+.content-filter-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.content-filter-count b {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.content-filter-count.is-active,
+.content-filter-count:hover {
+  background: var(--accent-soft);
+  color: var(--accent-strong, var(--accent));
+}
+
+.item-star {
+  animation: bookmark-pop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.toast {
+  animation: toast-in 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes bookmark-pop {
+  0% {
+    transform: scale(0.2);
+    opacity: 0;
+  }
+  55% {
+    transform: scale(1.25);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes dawn-palette-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 6px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dawn-palette,
+  .item-star,
+  .toast {
+    animation: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .dawn-palette-hint {
+    display: none;
+  }
+
+  .content-meta {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+}

@@ -4,7 +4,8 @@ import { getCurrentWindow } from "@tauri-apps/api/window";
 import { isTauri } from "../api";
 import { useApp } from "../store";
 import { useContextMenu } from "./ContextMenu";
-import { IconChevronDown, IconCommand, IconSearch, IconX } from "./Icons";
+import { IconChevronDown, IconSearch, IconX } from "./Icons";
+import { CommandPalette } from "./CommandPalette";
 import { ThemeDialog } from "./ThemeDialog";
 
 /** 参考文档：左上角标题（点击弹出菜单）、右上角 最小化/最大化/关闭 符号 */
@@ -23,6 +24,7 @@ export function TitleBar() {
   const { open } = useContextMenu();
   const [maximized, setMaximized] = useState(false);
   const [themeOpen, setThemeOpen] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
   const searchRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -61,6 +63,16 @@ export function TitleBar() {
     return () => window.removeEventListener("keydown", onKey);
   }, [view, setView]);
 
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (!(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== "k") return;
+      event.preventDefault();
+      setPaletteOpen(true);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
   const toggleMaximize = async () => {
     if (!isTauri()) return;
     await getCurrentWindow().toggleMaximize();
@@ -72,6 +84,8 @@ export function TitleBar() {
       x: rect.left,
       y: rect.bottom + 6,
       items: [
+        { key: "palette", label: "命令面板", hint: "Ctrl+K", onSelect: () => setPaletteOpen(true) },
+        { key: "sep1", separator: true },
         { key: "reminder", label: "提醒", onSelect: () => setView("reminder") },
         { key: "vault", label: "隐藏的元素", onSelect: () => setView("vault") },
         { key: "data", label: "数据管理", onSelect: () => setView("data") },
@@ -99,8 +113,13 @@ export function TitleBar() {
         onClick={openAppMenu}
         onMouseDown={(event) => event.stopPropagation()}
       >
-        <span className="titlebar-brand-mark">
-          <IconCommand size={16} />
+        <span className="titlebar-brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" className="brand-tile">
+            <rect x="4" y="4" width="6.5" height="6.5" rx="1.8" />
+            <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8" />
+            <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8" />
+            <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8" />
+          </svg>
         </span>
         <span className="titlebar-brand-text">快捷管理</span>
         <IconChevronDown size={12} className="titlebar-caret" />
@@ -181,6 +200,11 @@ export function TitleBar() {
           onClose={() => setThemeOpen(false)}
         />
       ) : null}
+      <CommandPalette
+        open={paletteOpen}
+        onClose={() => setPaletteOpen(false)}
+        onOpenTheme={() => setThemeOpen(true)}
+      />
     </>
   );
 }
