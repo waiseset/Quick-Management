@@ -133,7 +133,7 @@ export function ThemeDialog({
   onClose: () => void;
 }) {
   const renderGroup = (group: ThemeOption["group"]) => (
-    <>
+    <div className="theme-column">
       <span className="theme-section-label">{group}</span>
       {OPTIONS.filter((option) => option.group === group).map((option) => {
         const active = option.value === current;
@@ -169,7 +169,7 @@ export function ThemeDialog({
           </button>
         );
       })}
-    </>
+    </div>
   );
 
   return (
