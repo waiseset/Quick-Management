@@ -20,11 +20,13 @@ interface Command {
 export function CommandPalette({
   open,
   onClose,
-  onOpenTheme,
+  onOpenSettings,
+  onNavigate,
 }: {
   open: boolean;
   onClose: () => void;
-  onOpenTheme: () => void;
+  onOpenSettings: (tab: "general" | "reminder" | "data" | "theme") => void;
+  onNavigate?: () => void;
 }) {
   const { data, setView, selectCategory, setSearchQuery, showToast } = useApp();
   const [query, setQuery] = useState("");
@@ -39,6 +41,7 @@ export function CommandPalette({
   }, [open]);
 
   const commands = useMemo<Command[]>(() => {
+    const leaveSettings = () => onNavigate?.();
     const focusSearch = () => {
       window.setTimeout(() => {
         document.querySelector<HTMLInputElement>(".titlebar-search-input")?.focus();
@@ -50,6 +53,7 @@ export function CommandPalette({
         label: "搜索条目",
         hint: "聚焦顶部搜索框（Ctrl+F）",
         run: () => {
+          leaveSettings();
           setView("main");
           focusSearch();
         },
@@ -59,6 +63,7 @@ export function CommandPalette({
         label: "全部条目",
         hint: "返回全部条目",
         run: () => {
+          leaveSettings();
           setView("main");
           setSearchQuery("");
           selectCategory(ALL_CATEGORY_ID);
@@ -69,6 +74,7 @@ export function CommandPalette({
         label: "收藏夹",
         hint: "查看已收藏条目",
         run: () => {
+          leaveSettings();
           setView("main");
           setSearchQuery("");
           selectCategory(FAVORITES_CATEGORY_ID);
@@ -77,35 +83,41 @@ export function CommandPalette({
       {
         id: "theme",
         label: "主题设置",
-        hint: "切换浅色 / 深色与模板主题",
-        run: onOpenTheme,
+        hint: "在设置中切换浅色 / 深色与模板主题",
+        run: () => onOpenSettings("theme"),
       },
       {
         id: "reminder",
         label: "提醒",
-        hint: "检查路径异常",
-        run: () => setView("reminder"),
+        hint: "在设置中检查路径异常",
+        run: () => onOpenSettings("reminder"),
       },
       {
         id: "vault",
         label: "隐藏的元素",
         hint: "打开隐藏区",
-        run: () => setView("vault"),
+        run: () => {
+          leaveSettings();
+          setView("vault");
+        },
       },
       {
         id: "data",
         label: "数据管理",
-        hint: "备份、恢复与维护",
-        run: () => setView("data"),
+        hint: "在设置中备份、恢复与维护",
+        run: () => onOpenSettings("data"),
       },
       {
         id: "about",
         label: "关于",
         hint: "版本与项目信息",
-        run: () => setView("about"),
+        run: () => {
+          leaveSettings();
+          setView("about");
+        },
       },
     ];
-  }, [onOpenTheme, selectCategory, setSearchQuery, setView]);
+  }, [onOpenSettings, onNavigate, selectCategory, setSearchQuery, setView]);
 
   const normalized = query.trim().toLowerCase();
   const filteredCommands = commands.filter((command) =>
@@ -140,6 +152,7 @@ export function CommandPalette({
     if (result.kind === "command") {
       result.command.run();
     } else {
+      onNavigate?.();
       void openItem(result.item.kind, result.item.target).catch((error) => {
         showToast(typeof error === "string" ? error : "打开失败，请稍后重试");
       });

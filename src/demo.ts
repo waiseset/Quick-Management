@@ -74,6 +74,6 @@ export function demoData(): AppData {
       item("i-8", "记事本", "临时记录。", "app", "C:\\Windows\\System32\\notepad.exe", null, null, 7, false, "#5b7fa6", "N"),
       item("i-9", "设计规范", "团队设计规范的在线文档，和「学习」下的文档同名子分类。", "url", "https://example.com/design-spec", "c-design", "s-doc2", 8, false, "#6b7280", "D"),
     ],
-    settings: { theme: "light", permanentlyIgnored: ["i-7"], vault: null },
+    settings: { theme: "light", closeBehavior: "ask", permanentlyIgnored: ["i-7"], vault: null },
   };
 }

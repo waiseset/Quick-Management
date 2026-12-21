@@ -123,14 +123,12 @@ const OPTIONS: ThemeOption[] = [
   },
 ];
 
-export function ThemeDialog({
+export function ThemePicker({
   current,
   onSelect,
-  onClose,
 }: {
   current: Theme;
   onSelect: (theme: Theme) => void;
-  onClose: () => void;
 }) {
   const renderGroup = (group: ThemeOption["group"]) => (
     <div className="theme-column">
@@ -173,6 +171,28 @@ export function ThemeDialog({
   );
 
   return (
+    <>
+      <p className="dialog-description">
+        选择界面外观。主题按浅色与深色两大类整理，所有主题共用同一套布局和交互；新增的「苔影」以灰绿色 727B6E 为强调色。
+      </p>
+      <div className="theme-grid">
+        {renderGroup("浅色")}
+        {renderGroup("深色")}
+      </div>
+    </>
+  );
+}
+
+export function ThemeDialog({
+  current,
+  onSelect,
+  onClose,
+}: {
+  current: Theme;
+  onSelect: (theme: Theme) => void;
+  onClose: () => void;
+}) {
+  return (
     <Modal
       title="主题"
       width={560}
@@ -186,13 +206,7 @@ export function ThemeDialog({
         </>
       }
     >
-      <p className="dialog-description">
-        选择界面外观。主题按浅色与深色两大类整理，所有主题共用同一套布局和交互；新增的「苔影」以灰绿色 727B6E 为强调色。
-      </p>
-      <div className="theme-grid">
-        {renderGroup("浅色")}
-        {renderGroup("深色")}
-      </div>
+      <ThemePicker current={current} onSelect={onSelect} />
     </Modal>
   );
 }

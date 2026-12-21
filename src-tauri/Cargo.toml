@@ -1,6 +1,6 @@
 [package]
 name = "quick-manage"
-version = "3.4.8"
+version = "3.4.9"
 description = "快捷管理 - 本地应用与网址快捷方式管理器"
 authors = ["waiseset"]
 edition = "2021"
@@ -15,7 +15,7 @@ crate-type = ["staticlib", "cdylib", "rlib"]
 tauri-build = { version = "2", features = [] }
 
 [dependencies]
-tauri = { version = "2", features = [] }
+tauri = { version = "2", features = ["tray-icon"] }
 tauri-plugin-dialog = "2"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"

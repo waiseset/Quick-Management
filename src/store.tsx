@@ -18,7 +18,7 @@ import type { ReactNode } from "react";
 
 import * as api from "./api";
 import { ALL_CATEGORY_ID, FAVORITES_CATEGORY_ID, emptyData } from "./types";
-import type { AppData, Category, Item, SubCategory, Theme, Vault, ViewKey } from "./types";
+import type { AppData, Category, CloseBehavior, Item, SubCategory, Theme, Vault, ViewKey } from "./types";
 import { sameNameKey, sortByOrder, uid } from "./util";
 
 /* ------------------------------- reducer ------------------------------- */
@@ -26,6 +26,7 @@ import { sameNameKey, sortByOrder, uid } from "./util";
 type Action =
   | { type: "load"; data: AppData }
   | { type: "setTheme"; theme: Theme }
+  | { type: "setCloseBehavior"; behavior: CloseBehavior }
   | { type: "toggleFavorite"; id: string }
   | { type: "addCategory"; name: string }
   | { type: "renameCategory"; id: string; name: string }
@@ -59,6 +60,9 @@ function reducer(state: AppData, action: Action): AppData {
 
     case "setTheme":
       return { ...state, settings: { ...state.settings, theme: action.theme } };
+
+    case "setCloseBehavior":
+      return { ...state, settings: { ...state.settings, closeBehavior: action.behavior } };
 
     case "toggleFavorite":
       return {
@@ -261,6 +265,7 @@ interface AppContextValue {
   setSearchQuery: (query: string) => void;
   selectItem: (id: string | null, mode?: SelectMode) => void;
   setTheme: (theme: Theme) => void;
+  setCloseBehavior: (behavior: CloseBehavior) => void;
   toggleFavorite: (id: string) => void;
   addCategory: (name: string) => void;
   renameCategory: (id: string, name: string) => void;
@@ -697,6 +702,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setSearchQuery,
     selectItem,
     setTheme: (theme) => dispatch({ type: "setTheme", theme }),
+    setCloseBehavior: (behavior) => dispatch({ type: "setCloseBehavior", behavior }),
     toggleFavorite,
     addCategory: (name) => dispatch({ type: "addCategory", name }),
     renameCategory: (id, name) => dispatch({ type: "renameCategory", id, name }),

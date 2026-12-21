@@ -207,6 +207,11 @@ export async function chooseExportPath(): Promise<string | null> {
   return picked ?? null;
 }
 
+/** 彻底退出应用（含托盘） */
+export async function quitApp(): Promise<void> {
+  if (isTauri()) await invoke("quit_app");
+}
+
 /** 导入：系统「打开文件」对话框 */
 export async function chooseImportPath(): Promise<string | null> {
   if (!isTauri()) return null;

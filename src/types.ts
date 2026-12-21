@@ -51,8 +51,12 @@ export interface Vault {
   salt: string;
 }
 
+export type CloseBehavior = "ask" | "tray" | "quit";
+
 export interface Settings {
   theme: Theme;
+  /** 关闭主窗口时的行为：询问 / 隐藏到托盘 / 彻底关闭 */
+  closeBehavior: CloseBehavior;
   /** 路径检查中「永久忽略」的条目 id */
   permanentlyIgnored: string[];
   /** 隐藏区密码；为 null 表示还没设置过 */
@@ -110,6 +114,6 @@ export function emptyData(): AppData {
     version: 1,
     categories: [],
     items: [],
-    settings: { theme: "light", permanentlyIgnored: [], vault: null },
+    settings: { theme: "light", closeBehavior: "ask", permanentlyIgnored: [], vault: null },
   };
 }

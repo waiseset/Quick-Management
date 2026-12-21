@@ -6,13 +6,12 @@ import { useApp } from "../store";
 import { useContextMenu } from "./ContextMenu";
 import { IconChevronDown, IconSearch, IconX } from "./Icons";
 import { CommandPalette } from "./CommandPalette";
-import { ThemeDialog } from "./ThemeDialog";
+import { SettingsDialog } from "./SettingsDialog";
+import type { SettingsTab } from "./SettingsDialog";
 
 /** 参考文档：左上角标题（点击弹出菜单）、右上角 最小化/最大化/关闭 符号 */
 export function TitleBar() {
   const {
-    data,
-    setTheme,
     selectedItem,
     selectedIds,
     view,
@@ -23,7 +22,8 @@ export function TitleBar() {
   } = useApp();
   const { open } = useContextMenu();
   const [maximized, setMaximized] = useState(false);
-  const [themeOpen, setThemeOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [settingsTab, setSettingsTab] = useState<SettingsTab>("general");
   const [paletteOpen, setPaletteOpen] = useState(false);
   const searchRef = useRef<HTMLInputElement>(null);
 
@@ -84,12 +84,8 @@ export function TitleBar() {
       x: rect.left,
       y: rect.bottom + 6,
       items: [
-        { key: "palette", label: "命令面板", hint: "Ctrl+K", onSelect: () => setPaletteOpen(true) },
-        { key: "sep1", separator: true },
-        { key: "reminder", label: "提醒", onSelect: () => setView("reminder") },
+        { key: "settings", label: "设置", onSelect: () => { setSettingsTab("general"); setSettingsOpen(true); } },
         { key: "vault", label: "隐藏的元素", onSelect: () => setView("vault") },
-        { key: "data", label: "数据管理", onSelect: () => setView("data") },
-        { key: "theme", label: "主题", onSelect: () => setThemeOpen(true) },
         { key: "about", label: "关于", onSelect: () => setView("about") },
       ],
     });
@@ -193,17 +189,22 @@ export function TitleBar() {
         </button>
       </div>
       </header>
-      {themeOpen ? (
-        <ThemeDialog
-          current={data.settings.theme}
-          onSelect={setTheme}
-          onClose={() => setThemeOpen(false)}
+      {settingsOpen ? (
+        <SettingsDialog
+          tab={settingsTab}
+          onTabChange={setSettingsTab}
+          onClose={() => setSettingsOpen(false)}
+          onOpenPalette={() => setPaletteOpen(true)}
         />
       ) : null}
       <CommandPalette
         open={paletteOpen}
         onClose={() => setPaletteOpen(false)}
-        onOpenTheme={() => setThemeOpen(true)}
+        onOpenSettings={(tab) => {
+          setSettingsTab(tab);
+          setSettingsOpen(true);
+        }}
+        onNavigate={() => setSettingsOpen(false)}
       />
     </>
   );

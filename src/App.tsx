@@ -1,10 +1,12 @@
-import { useCallback, useEffect } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { listen } from "@tauri-apps/api/event";
+import { getCurrentWindow } from "@tauri-apps/api/window";
 
 import { useNameConflictGuard } from "./addItem";
-import { fetchFavicon, isElevated, isTauri, pickIconFromPath } from "./api";
+import { fetchFavicon, isElevated, isTauri, pickIconFromPath, quitApp, saveData } from "./api";
 import { AboutView } from "./components/AboutView";
 import { ContextMenuProvider } from "./components/ContextMenu";
+import { CloseBehaviorDialog } from "./components/CloseBehaviorDialog";
 import { ContentHeader } from "./components/ContentHeader";
 import { useItemClipboard } from "./components/ItemCard";
 import { DataView } from "./components/DataView";
@@ -37,8 +39,11 @@ function Shell() {
     selectedSubCategoryId,
     vaultUnlocked,
     showToast,
+    setCloseBehavior,
   } = useApp();
   const guard = useNameConflictGuard();
+  const [closeDialogOpen, setCloseDialogOpen] = useState(false);
+  const closeBehaviorRef = useRef(data.settings.closeBehavior);
   useItemClipboard(view === "vault" && vaultUnlocked);
 
   /** 从资源管理器拖进来的文件：Rust 已解析好快捷方式，这里取图标并建条目 */
@@ -139,11 +144,63 @@ function Shell() {
     };
   }, [ready, showToast]);
 
+  useEffect(() => {
+    closeBehaviorRef.current = data.settings.closeBehavior;
+  }, [data.settings.closeBehavior]);
+
+  // 关闭主窗口：按设置询问 / 隐藏到托盘 / 彻底退出
+  useEffect(() => {
+    if (!ready || !isTauri()) return;
+    let alive = true;
+    let unlisten: (() => void) | undefined;
+    const win = getCurrentWindow();
+    void win
+      .onCloseRequested((event) => {
+        event.preventDefault();
+        const behavior = closeBehaviorRef.current;
+        if (behavior === "tray") {
+          void win.hide();
+        } else if (behavior === "quit") {
+          void quitApp();
+        } else {
+          setCloseDialogOpen(true);
+        }
+      })
+      .then((fn) => {
+        if (alive) unlisten = fn;
+        else fn();
+      });
+    return () => {
+      alive = false;
+      unlisten?.();
+    };
+  }, [ready]);
+
+  const handleCloseChoice = async (behavior: "tray" | "quit", remember: boolean) => {
+    if (remember) {
+      setCloseBehavior(behavior);
+      try {
+        await saveData({
+          ...data,
+          settings: { ...data.settings, closeBehavior: behavior },
+        });
+      } catch {
+        /* 保存失败不阻止本次关闭 */
+      }
+    }
+    setCloseDialogOpen(false);
+    if (behavior === "tray") {
+      if (isTauri()) await getCurrentWindow().hide();
+    } else {
+      await quitApp();
+    }
+  };
+
   // Esc 返回主视图；有弹窗开着时交给弹窗自己处理
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
-      if (document.querySelector(".modal-backdrop, .context-menu")) return;
+      if (document.querySelector(".modal-backdrop, .context-menu, .settings-backdrop, .dawn-palette-backdrop")) return;
       if (view !== "main") setView("main");
     };
     window.addEventListener("keydown", onKey);
@@ -167,6 +224,14 @@ function Shell() {
         </main>
       </div>
       {toast ? <div className="toast">{toast}</div> : null}
+      {closeDialogOpen ? (
+        <CloseBehaviorDialog
+          onCancel={() => setCloseDialogOpen(false)}
+          onChoose={(behavior, remember) => {
+            void handleCloseChoice(behavior, remember);
+          }}
+        />
+      ) : null}
       {!ready ? <div className="boot">正在载入数据…</div> : null}
     </div>
   );

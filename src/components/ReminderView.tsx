@@ -21,6 +21,7 @@ export function ReminderView() {
     showToast,
   } = useApp();
   const [results, setResults] = useState<MissingPath[] | null>(null);
+  const [checkedCount, setCheckedCount] = useState(0);
   const [checking, setChecking] = useState(false);
   const [showIgnored, setShowIgnored] = useState(false);
   const [pendingDelete, setPendingDelete] = useState<MissingPath | null>(null);
@@ -36,6 +37,7 @@ export function ReminderView() {
         kind: item.kind,
         target: item.target,
       }));
+      setCheckedCount(payload.filter((item) => item.kind !== "url").length);
       setResults(await checkPaths(payload));
     } catch (error) {
       showToast(typeof error === "string" ? error : "路径检查失败");
@@ -61,7 +63,7 @@ export function ReminderView() {
         </button>
         {results !== null ? (
           <span className="view-summary">
-            共检查 {results.length} 个应用条目，发现 {pending.length} 个路径异常
+            共检查 {checkedCount} 个应用条目，发现 {pending.length} 个路径异常
           </span>
         ) : null}
       </div>
