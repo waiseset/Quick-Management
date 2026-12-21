@@ -7,10 +7,12 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useReducer,
   useRef,
   useState,
+  useSyncExternalStore,
 } from "react";
 import type { ReactNode } from "react";
 
@@ -292,6 +294,68 @@ interface AppContextValue {
 
 const AppContext = createContext<AppContextValue | null>(null);
 
+/* --------------------- 细粒度订阅：卡片只关心自己是否选中 --------------------- */
+
+let selectionSnapshot: string[] = [];
+const selectionListeners = new Map<string, Set<() => void>>();
+
+function publishSelection(next: string[]) {
+  const previous = selectionSnapshot;
+  if (previous === next) return;
+  selectionSnapshot = next;
+  if (previous.length === 0 && next.length === 0) return;
+  const changed = new Set([...previous, ...next]);
+  for (const id of changed) {
+    if (previous.includes(id) === next.includes(id)) continue;
+    const listeners = selectionListeners.get(id);
+    if (listeners) for (const listener of [...listeners]) listener();
+  }
+}
+
+export function getSelectedIds(): string[] {
+  return selectionSnapshot;
+}
+
+export function useItemSelected(id: string): boolean {
+  return useSyncExternalStore(
+    useCallback(
+      (onChange) => {
+        let set = selectionListeners.get(id);
+        if (!set) {
+          set = new Set();
+          selectionListeners.set(id, set);
+        }
+        set.add(onChange);
+        return () => {
+          set.delete(onChange);
+          if (set.size === 0) selectionListeners.delete(id);
+        };
+      },
+      [id],
+    ),
+    () => selectionSnapshot.includes(id),
+    () => false,
+  );
+}
+
+interface ItemActionsValue {
+  selectItem: AppContextValue["selectItem"];
+  updateItem: AppContextValue["updateItem"];
+  removeItem: AppContextValue["removeItem"];
+  toggleFavorite: AppContextValue["toggleFavorite"];
+  showToast: AppContextValue["showToast"];
+  copyItems: AppContextValue["copyItems"];
+  cutItems: AppContextValue["cutItems"];
+}
+
+const ItemActionsContext = createContext<ItemActionsValue | null>(null);
+
+export function useItemActions(): ItemActionsValue {
+  const ctx = useContext(ItemActionsContext);
+  if (!ctx) throw new Error("useItemActions 必须在 AppProvider 内使用");
+  return ctx;
+}
+
 export function AppProvider({ children }: { children: ReactNode }) {
   const [data, dispatch] = useReducer(reducer, undefined, emptyData);
   const [ready, setReady] = useState(false);
@@ -304,6 +368,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
   // 多选：selectedIds 是当前选中的全部条目，anchorId 记录范围选择的起点
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [anchorId, setAnchorId] = useState<string | null>(null);
+  const anchorRef = useRef<string | null>(null);
+  anchorRef.current = anchorId;
+  const dataRef = useRef(data);
+  dataRef.current = data;
+  const visibleItemsRef = useRef<Item[]>([]);
   const [sessionIgnored, setSessionIgnored] = useState<string[]>([]);
   const [clipboard, setClipboard] = useState<ClipboardEntry | null>(null);
   const [sessionSubIds, setSessionSubIds] = useState<string[]>([]);
@@ -311,6 +380,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const toastDuration = useRef(2000);
   const saveTimer = useRef<number | null>(null);
   const cleanedEmptySubs = useRef(false);
+  const skipNextAutosave = useRef(false);
 
   /** 顶部提示：默认 2 秒，重要提示（例如权限问题）可以传更长的时长 */
   const showToast = useCallback((text: string, durationMs = 2000) => {
@@ -324,7 +394,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
     api
       .loadData()
       .then((loaded) => {
-        if (alive) dispatch({ type: "load", data: loaded });
+        if (alive) {
+          skipNextAutosave.current = true;
+          dispatch({ type: "load", data: loaded });
+        }
       })
       .catch(() => {
         if (alive) dispatch({ type: "load", data: emptyData() });
@@ -358,7 +431,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, [ready, data.categories, data.items]);
 
   // 自动保存（防抖）
-  useEffect(() => {    if (!ready) return;
+  useEffect(() => {
+    if (!ready) return;
+    // load 后的第一轮渲染不是用户修改，不能把刚读出来的 7MB 数据原样再写回去。
+    if (skipNextAutosave.current) {
+      skipNextAutosave.current = false;
+      return;
+    }
     if (saveTimer.current !== null) window.clearTimeout(saveTimer.current);
     saveTimer.current = window.setTimeout(() => {
       api.saveData(data).catch(() => undefined);
@@ -367,6 +446,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
       if (saveTimer.current !== null) window.clearTimeout(saveTimer.current);
     };
   }, [data, ready]);
+
+  useLayoutEffect(() => {
+    publishSelection(selectedIds);
+  }, [selectedIds]);
 
   // 主题
   useEffect(() => {
@@ -456,6 +539,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, [data.items, selectedCategoryId, view]);
 
   /** 选中：普通单击替换、Ctrl+左键切换单个、Shift+左键成片选中 */
+  visibleItemsRef.current = visibleItems;
   const selectItem = useCallback(
     (id: string | null, mode: SelectMode = "replace") => {
       if (id === null) {
@@ -470,9 +554,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
         setAnchorId(id);
         return;
       }
-      if (mode === "range" && anchorId) {
-        const order = visibleItems.map((item) => item.id);
-        const from = order.indexOf(anchorId);
+      const anchor = anchorRef.current;
+      if (mode === "range" && anchor) {
+        const order = visibleItemsRef.current.map((item) => item.id);
+        const from = order.indexOf(anchor);
         const to = order.indexOf(id);
         if (from >= 0 && to >= 0) {
           const [start, end] = from <= to ? [from, to] : [to, from];
@@ -483,7 +568,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       setSelectedIds([id]);
       setAnchorId(id);
     },
-    [anchorId, visibleItems],
+    [],
   );
 
   /** 切换视图：清空选中（跨视图的选择没有意义），离开隐藏页立即重新上锁 */
@@ -511,21 +596,25 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setView("main");
   }, []);
 
-  const copyItems = useCallback(
-    (ids: string[]) => {
-      const items = data.items.filter((entry) => ids.includes(entry.id));
-      if (items.length) setClipboard({ mode: "copy", items });
-    },
-    [data.items],
-  );
+  const copyItems = useCallback((ids: string[]) => {
+    const items = dataRef.current.items.filter((entry) => ids.includes(entry.id));
+    if (items.length) setClipboard({ mode: "copy", items });
+  }, []);
 
-  const cutItems = useCallback(
-    (ids: string[]) => {
-      const items = data.items.filter((entry) => ids.includes(entry.id));
-      if (items.length) setClipboard({ mode: "cut", items });
-    },
-    [data.items],
-  );
+  const cutItems = useCallback((ids: string[]) => {
+    const items = dataRef.current.items.filter((entry) => ids.includes(entry.id));
+    if (items.length) setClipboard({ mode: "cut", items });
+  }, []);
+
+  const updateItem = useCallback((id: string, patch: Partial<Item>) => {
+    dispatch({ type: "updateItem", id, patch });
+  }, []);
+  const removeItem = useCallback((id: string) => {
+    dispatch({ type: "removeItem", id });
+  }, []);
+  const toggleFavorite = useCallback((id: string) => {
+    dispatch({ type: "toggleFavorite", id });
+  }, []);
 
   /**
    * 粘贴：为剪贴板里每一项生成副本；若来自剪切，粘贴成功后删除原件。
@@ -574,6 +663,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
     [clipboard, data.items, data.categories, selectedCategoryId, selectedSubCategoryId],
   );
 
+  const itemActions = useMemo<ItemActionsValue>(
+    () => ({ selectItem, updateItem, removeItem, toggleFavorite, showToast, copyItems, cutItems }),
+    [selectItem, updateItem, removeItem, toggleFavorite, showToast, copyItems, cutItems],
+  );
+
   const value: AppContextValue = {
     ready,
     data,
@@ -603,7 +697,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setSearchQuery,
     selectItem,
     setTheme: (theme) => dispatch({ type: "setTheme", theme }),
-    toggleFavorite: (id) => dispatch({ type: "toggleFavorite", id }),
+    toggleFavorite,
     addCategory: (name) => dispatch({ type: "addCategory", name }),
     renameCategory: (id, name) => dispatch({ type: "renameCategory", id, name }),
     removeCategory: (id, mode) => dispatch({ type: "removeCategory", id, mode }),
@@ -622,8 +716,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
       dispatch({ type: "reorderSubCategories", categoryId, ids }),
     reorderItems: (ids) => dispatch({ type: "reorderItems", ids }),
     addItem: (item) => dispatch({ type: "addItem", item }),
-    updateItem: (id, patch) => dispatch({ type: "updateItem", id, patch }),
-    removeItem: (id) => dispatch({ type: "removeItem", id }),
+    updateItem,
+    removeItem,
     ignoreOnce: (id) => setSessionIgnored((list) => (list.includes(id) ? list : [...list, id])),
     ignoreForever: (id) =>
       dispatch({
@@ -662,6 +756,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     reload: async () => {
       try {
         const loaded = await api.loadData();
+        skipNextAutosave.current = true;
         dispatch({ type: "load", data: loaded });
         // 只重置跟数据内容强相关的界面状态，当前所在的分类 / 视图保持不变
         setSelectedIds([]);
@@ -681,7 +776,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
     pasteItems,
   };
 
-  return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
+  return (
+    <ItemActionsContext.Provider value={itemActions}>
+      <AppContext.Provider value={value}>{children}</AppContext.Provider>
+    </ItemActionsContext.Provider>
+  );
 }
 
 export function useApp(): AppContextValue {

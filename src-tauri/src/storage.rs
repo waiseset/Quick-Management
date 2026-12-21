@@ -75,7 +75,8 @@ pub fn load(app: &AppHandle) -> Result<AppData, String> {
 
 pub fn save(app: &AppHandle, data: &AppData) -> Result<(), String> {
     let path = data_file(app)?;
-    let text = serde_json::to_string_pretty(data).map_err(|e| format!("序列化数据失败: {e}"))?;
+    // 内部数据文件用紧凑 JSON：7MB 数据下比 pretty 少一遍缩进处理，文件也更小。
+    let text = serde_json::to_string(data).map_err(|e| format!("序列化数据失败: {e}"))?;
     let tmp = path.with_extension("json.tmp");
     fs::write(&tmp, text).map_err(|e| format!("写入数据失败: {e}"))?;
     // Windows 上 rename 不能覆盖已存在的目标文件

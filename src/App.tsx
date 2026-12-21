@@ -6,6 +6,7 @@ import { fetchFavicon, isElevated, isTauri, pickIconFromPath } from "./api";
 import { AboutView } from "./components/AboutView";
 import { ContextMenuProvider } from "./components/ContextMenu";
 import { ContentHeader } from "./components/ContentHeader";
+import { useItemClipboard } from "./components/ItemCard";
 import { DataView } from "./components/DataView";
 import { ItemGrid } from "./components/ItemGrid";
 import { ReminderView } from "./components/ReminderView";
@@ -38,6 +39,7 @@ function Shell() {
     showToast,
   } = useApp();
   const guard = useNameConflictGuard();
+  useItemClipboard(view === "vault" && vaultUnlocked);
 
   /** 从资源管理器拖进来的文件：Rust 已解析好快捷方式，这里取图标并建条目 */
   const handleDropped = useCallback(

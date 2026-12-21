@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import { useApp } from "../store";
 import { ALL_CATEGORY_ID, FAVORITES_CATEGORY_ID } from "../types";
 import { sameNameKey } from "../util";
@@ -20,11 +21,17 @@ export function ContentHeader() {
   const title = favorites ? "收藏夹" : all ? "全部条目" : (category?.name ?? "全部条目");
   const eyebrow = searchQuery ? "搜索结果" : favorites ? "Favorites" : all ? "Library" : "Category";
 
-  const visibleItemsForCount = data.items.filter((item) => !item.hidden);
-  const visibleTotal = new Set(visibleItemsForCount.map((item) => sameNameKey(item.name))).size;
-  const favoriteTotal = new Set(
-    visibleItemsForCount.filter((item) => item.favorite).map((item) => sameNameKey(item.name)),
-  ).size;
+  const { visibleTotal, favoriteTotal } = useMemo(() => {
+    const names = new Set<string>();
+    const favoriteNames = new Set<string>();
+    for (const item of data.items) {
+      if (item.hidden) continue;
+      const key = sameNameKey(item.name);
+      names.add(key);
+      if (item.favorite) favoriteNames.add(key);
+    }
+    return { visibleTotal: names.size, favoriteTotal: favoriteNames.size };
+  }, [data.items]);
 
   const choose = (id: string) => {
     setSearchQuery("");

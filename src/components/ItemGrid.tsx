@@ -3,7 +3,7 @@ import { useDragList } from "../drag";
 import { useApp } from "../store";
 import { useContextMenu } from "./ContextMenu";
 import { IconGrid } from "./Icons";
-import { ItemCard, useItemClipboard } from "./ItemCard";
+import { ItemCard, useClipboardActions } from "./ItemCard";
 
 /**
  * 参考文档第 4 行以下：条目网格。
@@ -13,7 +13,7 @@ import { ItemCard, useItemClipboard } from "./ItemCard";
 export function ItemGrid() {
   const { visibleItems, selectItem, reorderItems, clipboard, reload } = useApp();
   const { open } = useContextMenu();
-  const { paste } = useItemClipboard();
+  const { paste } = useClipboardActions();
   // 主视图里新增的条目是普通条目
   const { startAdd, bulkAddApps, editor } = useAddItemFlow(false);
 

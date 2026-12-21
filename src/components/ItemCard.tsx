@@ -1,10 +1,10 @@
-import { useCallback, useEffect, useState } from "react";
+import { memo, useCallback, useEffect, useState } from "react";
 import type { MouseEvent } from "react";
 
 import { useNameConflictGuard } from "../addItem";
 import { openItem, revealInExplorer } from "../api";
 import type { DragList } from "../drag";
-import { useApp } from "../store";
+import { getSelectedIds, useApp, useItemActions, useItemSelected } from "../store";
 import type { Item } from "../types";
 import { useUi } from "../ui";
 import { cx, iconSrc, itemKindLabel } from "../util";
@@ -20,7 +20,7 @@ import { IconStar } from "./Icons";
  * 单击 / 多选 / 双击 / 右键菜单 / 快捷键因此天然保持一致。
  * 唯一的差别是「隐藏」那一项 —— 隐藏页里它是「取消隐藏」。
  */
-export function ItemCard({
+function ItemCardComponent({
   item,
   drag,
   inVault = false,
@@ -31,10 +31,20 @@ export function ItemCard({
   /** 是否位于「隐藏的元素」页 */
   inVault?: boolean;
 }) {
-  const { selectedIds, selectItem, updateItem, removeItem, toggleFavorite, showToast } = useApp();
+  const { selectItem, updateItem, removeItem, toggleFavorite, showToast, copyItems, cutItems } = useItemActions();
   const { open } = useContextMenu();
   const { prompt } = useUi();
-  const { copy, cut } = useItemClipboard(inVault);
+  const selected = useItemSelected(item.id);
+  const copy = (ids: string[]) => {
+    if (!ids.length) return;
+    copyItems(ids);
+    showToast(ids.length > 1 ? `已复制 ${ids.length} 个条目` : "已复制 1 个条目");
+  };
+  const cut = (ids: string[]) => {
+    if (!ids.length) return;
+    cutItems(ids);
+    showToast(ids.length > 1 ? `已剪切 ${ids.length} 个条目` : "已剪切 1 个条目");
+  };
 
   const [editing, setEditing] = useState<Item | null>(null);
   const [iconPicker, setIconPicker] = useState<Item | null>(null);
@@ -45,6 +55,7 @@ export function ItemCard({
     showToast(typeof error === "string" ? error : "操作失败，请稍后重试");
 
   const launch = () => void openItem(item.kind, item.target).catch(report);
+  const iconUrl = iconSrc(item.icon);
 
   /** 右键菜单「重命名」：只改名字 */
   const requestRename = () =>
@@ -67,6 +78,7 @@ export function ItemCard({
     event.preventDefault();
     event.stopPropagation();
     // 右键已在选中集合里的条目时保留多选，否则只选中它
+    const selectedIds = getSelectedIds();
     const targetIds = selectedIds.includes(item.id) ? selectedIds : [item.id];
     if (!selectedIds.includes(item.id)) selectItem(item.id);
     const many = targetIds.length > 1;
@@ -76,8 +88,8 @@ export function ItemCard({
       header: (
         <div className="item-menu-header">
           <div className="item-menu-icon">
-            {iconSrc(item.icon) ? (
-              <img src={iconSrc(item.icon) ?? ""} alt="" />
+            {iconUrl ? (
+              <img src={iconUrl} alt="" loading="lazy" decoding="async" />
             ) : (
               <span>{itemKindLabel(item.kind)}</span>
             )}
@@ -166,7 +178,7 @@ export function ItemCard({
         data-drag-id={item.id}
         className={cx(
           "item-card",
-          selectedIds.includes(item.id) && "is-selected",
+          selected && "is-selected",
           drag.activeId === item.id && "is-dragging",
           drag.overId === item.id && "is-drop-target",
         )}
@@ -184,15 +196,16 @@ export function ItemCard({
           if (event.key === "Enter") launch();
           if (event.key === "F2") requestRename();
           if (event.key === "Delete") {
-            askDelete(selectedIds.includes(item.id) ? selectedIds : [item.id]);
+            const ids = getSelectedIds();
+            askDelete(ids.includes(item.id) ? ids : [item.id]);
           }
         }}
         onContextMenu={openItemMenu}
         {...drag.handlers(item.id)}
       >
         <div className="item-icon">
-          {iconSrc(item.icon) ? (
-            <img src={iconSrc(item.icon) ?? ""} alt="" draggable={false} />
+          {iconUrl ? (
+            <img src={iconUrl} alt="" draggable={false} loading="lazy" decoding="async" />
           ) : (
             <span className="item-icon-empty">{itemKindLabel(item.kind)}</span>
           )}
@@ -244,12 +257,27 @@ export function ItemCard({
   );
 }
 
+/** 卡片以 memo 渲染：未变化的条目不会跟随无关的 store 更新重渲染。
+ *  drag 对象每次渲染都是新对象，但字段稳定时无需重渲染。 */
+export const ItemCard = memo(
+  ItemCardComponent,
+  (prev, next) =>
+    prev.item === next.item &&
+    prev.inVault === next.inVault &&
+    prev.drag.handlers === next.drag.handlers &&
+    prev.drag.activeId === next.drag.activeId &&
+    prev.drag.overId === next.drag.overId &&
+    prev.drag.dragging === next.drag.dragging &&
+    prev.drag.consumeDragClick === next.drag.consumeDragClick,
+);
+
 /**
  * 复制 / 剪切 / 粘贴：菜单项与 Ctrl+C / Ctrl+X / Ctrl+V 共用同一份实现。
  * inVault 为 true 时（隐藏页）粘贴出来的副本直接进隐藏区。
  */
-export function useItemClipboard(inVault = false) {
-  const { clipboard, selectedIds, copyItems, cutItems, pasteItems, showToast } = useApp();
+/** 只要复制 / 剪切 / 粘贴动作，不注册全局键盘监听（避免每张卡片各挂一份监听）。 */
+export function useClipboardActions(inVault = false) {
+  const { clipboard, copyItems, cutItems, pasteItems, showToast } = useApp();
   const guard = useNameConflictGuard();
 
   const copy = useCallback(
@@ -285,7 +313,14 @@ export function useItemClipboard(inVault = false) {
     );
   }, [clipboard, guard, inVault, pasteItems, showToast]);
 
-  // 键盘快捷键：在输入框里不拦截
+  return { copy, cut, paste };
+}
+
+/** 全局键盘快捷键：整个应用只注册一份监听，在输入框里不拦截。 */
+export function useItemClipboard(inVault = false) {
+  const { clipboard, selectedIds } = useApp();
+  const { copy, cut, paste } = useClipboardActions(inVault);
+
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (!event.ctrlKey && !event.metaKey) return;

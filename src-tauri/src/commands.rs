@@ -26,13 +26,17 @@ pub struct MissingPath {
 }
 
 #[tauri::command]
-pub fn load_data(app: AppHandle) -> Result<AppData, String> {
-    storage::load(&app)
+pub async fn load_data(app: AppHandle) -> Result<AppData, String> {
+    tauri::async_runtime::spawn_blocking(move || storage::load(&app))
+        .await
+        .map_err(|e| format!("读取数据失败: {e}"))?
 }
 
 #[tauri::command]
-pub fn save_data(app: AppHandle, data: AppData) -> Result<(), String> {
-    storage::save(&app, &data)
+pub async fn save_data(app: AppHandle, data: AppData) -> Result<(), String> {
+    tauri::async_runtime::spawn_blocking(move || storage::save(&app, &data))
+        .await
+        .map_err(|e| format!("保存数据失败: {e}"))?
 }
 
 /// 打开条目：应用用 ShellExecuteW 打开路径，网址用默认浏览器打开。

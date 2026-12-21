@@ -17,10 +17,17 @@ export function sortByOrder<T extends { order: number; id: string }>(list: T[]):
   return [...list].sort((a, b) => a.order - b.order || a.id.localeCompare(b.id));
 }
 
-/** IconData -> 可直接放进 <img src> 的地址 */
+/** IconData -> 可直接放进 <img src> 的地址
+ *  图标的 base64 往往有几十 KB；同一个 IconData 对象只拼接一次，
+ *  避免每次重渲染都为每张卡片重新创建大字符串。 */
+const iconUrlCache = new WeakMap<IconData, string>();
 export function iconSrc(icon: IconData | null | undefined): string | null {
   if (!icon || !icon.data) return null;
-  return `data:${icon.mime};base64,${icon.data}`;
+  const cached = iconUrlCache.get(icon);
+  if (cached !== undefined) return cached;
+  const url = `data:${icon.mime};base64,${icon.data}`;
+  iconUrlCache.set(icon, url);
+  return url;
 }
 
 export function itemKindLabel(kind: ItemKind): string {
@@ -82,7 +89,7 @@ export function ellipsis(text: string, max = 48): string {
 }
 
 /** 应用版本号（显示用；打包版本号见 tauri.conf.json） */
-export const APP_VERSION = "3.4.7";
+export const APP_VERSION = "3.4.8";
 
 /** 项目主页 */
 export const PROJECT_URL = "https://github.com/waiseset/Quick-Management";

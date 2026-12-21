@@ -6,7 +6,7 @@ import { useDragList } from "../drag";
 import { useApp } from "../store";
 import type { VaultKind } from "../types";
 import { useContextMenu } from "./ContextMenu";
-import { ItemCard, useItemClipboard } from "./ItemCard";
+import { ItemCard, useClipboardActions } from "./ItemCard";
 import { NumberPad } from "./NumberPad";
 import { PatternLock } from "./PatternLock";
 
@@ -193,7 +193,7 @@ export function VaultView() {
 function VaultItems() {
   const { visibleItems, clipboard, selectItem, reorderItems, setVaultUnlocked, reload } = useApp();
   const { open } = useContextMenu();
-  const { paste } = useItemClipboard(true);
+  const { paste } = useClipboardActions(true);
   // 隐藏区里新增的条目直接就是隐藏状态
   const { startAdd, bulkAddApps, editor } = useAddItemFlow(true);
 
