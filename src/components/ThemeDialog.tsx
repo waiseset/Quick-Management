@@ -1,12 +1,12 @@
 import type { Theme } from "../types";
 import { Modal } from "./Modal";
 
-/** 主题选择：基础外观 + 六套 uupm.cc 模板配色 + 两套 unslop 日/夜主题 + 两套 DeepSeek 平台风格主题。 */
+/** 主题选择：浅色与深色两大类，共 12 套主题。 */
 interface ThemeOption {
   value: Theme;
   label: string;
   tag: string;
-  group: "基础" | "模板" | "Unslop" | "平台";
+  group: "浅色" | "深色";
   preview: string;
   dots: string[];
   ink: string;
@@ -15,110 +15,110 @@ interface ThemeOption {
 const OPTIONS: ThemeOption[] = [
   {
     value: "light",
-    label: "浅色",
+    label: "晨雾",
     tag: "清爽",
-    group: "基础",
+    group: "浅色",
     preview: "linear-gradient(135deg, #ffffff, #eef2f9)",
     dots: ["#2563eb", "#8b5cf6", "#e2e8f0"],
     ink: "#111827",
   },
   {
-    value: "dark",
-    label: "深色",
-    tag: "沉静",
-    group: "基础",
-    preview: "linear-gradient(135deg, #0b1018, #1b2740)",
-    dots: ["#60a5fa", "#8b5cf6", "#22304a"],
-    ink: "#f1f5fb",
-  },
-  {
     value: "pet",
-    label: "宠物护理",
+    label: "暖杏",
     tag: "奶油橙",
-    group: "模板",
+    group: "浅色",
     preview: "linear-gradient(135deg, #fff7f0, #ffe1d1)",
     dots: ["#f97316", "#f43f5e", "#2dd4bf"],
     ink: "#241a14",
   },
   {
-    value: "ai",
-    label: "AI 对话",
-    tag: "靛蓝",
-    group: "模板",
-    preview: "linear-gradient(135deg, #fafaff, #e8e7ff)",
-    dots: ["#6366f1", "#8b5cf6", "#c7d2fe"],
-    ink: "#171a2b",
-  },
-  {
     value: "edu",
-    label: "在线教育",
+    label: "青芽",
     tag: "奶油绿",
-    group: "模板",
+    group: "浅色",
     preview: "linear-gradient(135deg, #fdf6ec, #dff7e6)",
     dots: ["#16a34a", "#22c55e", "#1f2937"],
     ink: "#1f2937",
   },
   {
-    value: "fintech",
-    label: "加密金融",
-    tag: "霓虹绿",
-    group: "模板",
-    preview: "linear-gradient(135deg, #050b18, #0c2a22)",
-    dots: ["#22ff88", "#22d3ee", "#0e1a33"],
-    ink: "#f0fdf4",
-  },
-  {
     value: "luxury",
-    label: "奢华电商",
+    label: "墨韵",
     tag: "米白衬线",
-    group: "模板",
+    group: "浅色",
     preview: "linear-gradient(135deg, #f4efe6, #e7dccb)",
     dots: ["#171512", "#8a6d3b", "#d9cfbf"],
     ink: "#171512",
   },
   {
     value: "saas",
-    label: "数据仪表盘",
+    label: "星云",
     tag: "蓝紫",
-    group: "模板",
+    group: "浅色",
     preview: "linear-gradient(135deg, #f8f9ff, #e7e6ff)",
     dots: ["#3b82f6", "#7c3aed", "#22c55e"],
     ink: "#111827",
   },
   {
     value: "day",
-    label: "日间",
+    label: "纸白",
     tag: "纸墨",
-    group: "Unslop",
+    group: "浅色",
     preview: "#f2f0e9",
     dots: ["#2f5d50", "#1e211d", "#d9d5ca"],
     ink: "#1e211d",
   },
   {
-    value: "night",
-    label: "夜间",
-    tag: "墨炭",
-    group: "Unslop",
-    preview: "#111210",
-    dots: ["#c7a27a", "#f0ede3", "#2b2c27"],
-    ink: "#f0ede3",
-  },
-  {
     value: "dslight",
-    label: "平台浅色",
+    label: "霜灰",
     tag: "石墨",
-    group: "平台",
+    group: "浅色",
     preview: "#f0f0f0",
     dots: ["#4d6bfe", "#f08a3c", "#d9d9d9"],
     ink: "#1f1f1f",
   },
   {
+    value: "dark",
+    label: "夜深",
+    tag: "沉静",
+    group: "深色",
+    preview: "linear-gradient(135deg, #0b1018, #1b2740)",
+    dots: ["#60a5fa", "#8b5cf6", "#22304a"],
+    ink: "#f1f5fb",
+  },
+  {
+    value: "fintech",
+    label: "霓虹",
+    tag: "霓虹绿",
+    group: "深色",
+    preview: "linear-gradient(135deg, #050b18, #0c2a22)",
+    dots: ["#22ff88", "#22d3ee", "#0e1a33"],
+    ink: "#f0fdf4",
+  },
+  {
+    value: "night",
+    label: "炭墨",
+    tag: "墨炭",
+    group: "深色",
+    preview: "#111210",
+    dots: ["#c7a27a", "#f0ede3", "#2b2c27"],
+    ink: "#f0ede3",
+  },
+  {
     value: "dsdark",
-    label: "平台深色",
+    label: "玄灰",
     tag: "石墨",
-    group: "平台",
+    group: "深色",
     preview: "#202020",
     dots: ["#4d6bfe", "#f08a3c", "#383838"],
+    ink: "#f0f0f0",
+  },
+  {
+    value: "moss",
+    label: "苔影",
+    tag: "灰绿",
+    group: "深色",
+    preview: "#202220",
+    dots: ["#727b6e", "#a7b0a3", "#383b36"],
     ink: "#f0f0f0",
   },
 ];
@@ -187,13 +187,11 @@ export function ThemeDialog({
       }
     >
       <p className="dialog-description">
-        选择界面外观。模板配色参考 uupm.cc 的演示模板；日间 / 夜间按 unslop 的克制排版设计；平台浅色 / 深色参考 DeepSeek 用量页面的石墨灰与橙色图表强调色。所有主题共用同一套布局和交互。
+        选择界面外观。主题按浅色与深色两大类整理，所有主题共用同一套布局和交互；新增的「苔影」以灰绿色 727B6E 为强调色。
       </p>
       <div className="theme-grid">
-        {renderGroup("基础")}
-        {renderGroup("模板")}
-        {renderGroup("Unslop")}
-        {renderGroup("平台")}
+        {renderGroup("浅色")}
+        {renderGroup("深色")}
       </div>
     </Modal>
   );

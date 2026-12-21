@@ -6,7 +6,7 @@ use std::time::{SystemTime, UNIX_EPOCH};
 
 use tauri::{AppHandle, Manager};
 
-use crate::model::{AppData, DATA_VERSION};
+use crate::model::{AppData, Theme, DATA_VERSION};
 
 /// 时间戳（毫秒）
 pub fn now_ms() -> i64 {
@@ -58,6 +58,7 @@ pub fn load(app: &AppHandle) -> Result<AppData, String> {
     match serde_json::from_str::<AppData>(&text) {
         Ok(mut data) => {
             data.version = DATA_VERSION;
+            normalize_theme(&mut data);
             Ok(data)
         }
         Err(err) => {
@@ -92,10 +93,18 @@ pub fn export_to(path: &str, data: &AppData) -> Result<(), String> {
 }
 
 /// 从用户选定路径导入
+fn normalize_theme(data: &mut AppData) {
+    // 「AI 对话」主题已移除；旧数据统一回落到浅色，避免反序列化失败。
+    if data.settings.theme == Theme::Ai {
+        data.settings.theme = Theme::Light;
+    }
+}
+
 pub fn import_from(path: &str) -> Result<AppData, String> {
     let text = fs::read_to_string(path).map_err(|e| format!("读取导入文件失败: {e}"))?;
     let mut data: AppData =
         serde_json::from_str(&text).map_err(|e| format!("导入文件不是有效的数据文件: {e}"))?;
     data.version = DATA_VERSION;
+    normalize_theme(&mut data);
     Ok(data)
 }

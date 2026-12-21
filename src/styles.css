@@ -2794,58 +2794,6 @@ body {
   color-scheme: light;
 }
 
-:root[data-theme="ai"] {
-  --bg: #fafaff;
-  --surface: #ffffff;
-  --surface-soft: #f5f5ff;
-  --surface-hover: #ededff;
-  --surface-raised: #ffffff;
-  --border: #e7e7f7;
-  --border-strong: #d5d4ee;
-  --text: #171a2b;
-  --text-soft: #4b4f6b;
-  --muted: #8a8da6;
-  --accent: #6366f1;
-  --accent-hover: #4f46e5;
-  --accent-soft: #eef0ff;
-  --accent-ring: #c7c9ff;
-  --accent-contrast: #ffffff;
-  --danger: #ef4444;
-  --danger-soft: #fef2f2;
-  --star: #f59e0b;
-  --shadow: 0 20px 48px rgba(49, 46, 129, 0.14);
-  --shadow-soft: 0 1px 2px rgba(49, 46, 129, 0.05);
-  --shadow-card: 0 4px 20px rgba(79, 70, 229, 0.06);
-  --scroll-thumb: #d7d8ef;
-  --titlebar: rgba(250, 250, 255, 0.86);
-  --sidebar-bg: rgba(252, 252, 255, 0.78);
-  --selection: rgba(99, 102, 241, 0.12);
-  --brand-gradient: linear-gradient(145deg, #818cf8, #6366f1 55%, #8b5cf6);
-  --primary-gradient: linear-gradient(135deg, #6366f1, #7c3aed);
-  --primary-shadow: 0 8px 22px rgba(99, 102, 241, 0.28);
-  --title-gradient: linear-gradient(92deg, #4f46e5, #7c3aed 55%, #a855f7);
-  --title-weight: 700;
-  --title-spacing: -0.035em;
-  --glow-a: rgba(99, 102, 241, 0.12);
-  --glow-b: rgba(168, 85, 247, 0.08);
-  --glow-c: rgba(59, 130, 246, 0.05);
-  --app-grid: none;
-  --card-bg: #ffffff;
-  --card-border: #e9e9fa;
-  --card-radius: 16px;
-  --card-shadow: 0 4px 20px rgba(79, 70, 229, 0.05);
-  --card-hover-bg: #ffffff;
-  --card-hover-border: #b9baff;
-  --card-hover-shadow: 0 14px 32px rgba(79, 70, 229, 0.14);
-  --icon-bg: #f8f8ff;
-  --icon-border: #e9e9fa;
-  --panel-bg: #ffffff;
-  --menu-bg: #ffffff;
-  --active-bg: linear-gradient(135deg, #eef0ff, #f5f3ff);
-  --active-bar: linear-gradient(180deg, #6366f1, #8b5cf6);
-  --font-heading: "Segoe UI Variable Display", "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif;
-  color-scheme: light;
-}
 
 :root[data-theme="edu"] {
   --bg: #fdf6ec;
@@ -3737,7 +3685,6 @@ body {
 
 :root[data-theme="light"] .titlebar-brand-mark,
 :root[data-theme="pet"] .titlebar-brand-mark,
-:root[data-theme="ai"] .titlebar-brand-mark,
 :root[data-theme="edu"] .titlebar-brand-mark,
 :root[data-theme="luxury"] .titlebar-brand-mark,
 :root[data-theme="saas"] .titlebar-brand-mark,
@@ -3762,7 +3709,6 @@ body {
 /* 用户反馈：选中的侧栏项按主题反差 —— 浅色主题黑底白字，深色主题白底黑字 */
 :root[data-theme="light"] .sidebar-item.is-active,
 :root[data-theme="pet"] .sidebar-item.is-active,
-:root[data-theme="ai"] .sidebar-item.is-active,
 :root[data-theme="edu"] .sidebar-item.is-active,
 :root[data-theme="luxury"] .sidebar-item.is-active,
 :root[data-theme="saas"] .sidebar-item.is-active,
@@ -3775,7 +3721,6 @@ body {
 
 :root[data-theme="light"] .sidebar-item.is-active .sidebar-mark,
 :root[data-theme="pet"] .sidebar-item.is-active .sidebar-mark,
-:root[data-theme="ai"] .sidebar-item.is-active .sidebar-mark,
 :root[data-theme="edu"] .sidebar-item.is-active .sidebar-mark,
 :root[data-theme="luxury"] .sidebar-item.is-active .sidebar-mark,
 :root[data-theme="saas"] .sidebar-item.is-active .sidebar-mark,
@@ -3786,7 +3731,6 @@ body {
 
 :root[data-theme="light"] .sidebar-item.is-active .sidebar-count,
 :root[data-theme="pet"] .sidebar-item.is-active .sidebar-count,
-:root[data-theme="ai"] .sidebar-item.is-active .sidebar-count,
 :root[data-theme="edu"] .sidebar-item.is-active .sidebar-count,
 :root[data-theme="luxury"] .sidebar-item.is-active .sidebar-count,
 :root[data-theme="saas"] .sidebar-item.is-active .sidebar-count,
@@ -3798,7 +3742,6 @@ body {
 
 :root[data-theme="light"] .sidebar-item.is-active::before,
 :root[data-theme="pet"] .sidebar-item.is-active::before,
-:root[data-theme="ai"] .sidebar-item.is-active::before,
 :root[data-theme="edu"] .sidebar-item.is-active::before,
 :root[data-theme="luxury"] .sidebar-item.is-active::before,
 :root[data-theme="saas"] .sidebar-item.is-active::before,
@@ -3844,7 +3787,6 @@ body {
 /* 用户反馈：把剩余的蓝色强调也统一成柔和的灰白/灰黑，降低纯白纯黑的刺眼感 */
 :root[data-theme="light"],
 :root[data-theme="pet"],
-:root[data-theme="ai"],
 :root[data-theme="edu"],
 :root[data-theme="luxury"],
 :root[data-theme="saas"],
@@ -3898,7 +3840,6 @@ body {
 
 :root[data-theme="light"] .btn.btn-primary,
 :root[data-theme="pet"] .btn.btn-primary,
-:root[data-theme="ai"] .btn.btn-primary,
 :root[data-theme="edu"] .btn.btn-primary,
 :root[data-theme="luxury"] .btn.btn-primary,
 :root[data-theme="saas"] .btn.btn-primary,
@@ -3913,7 +3854,6 @@ body {
 
 :root[data-theme="light"] .item-card,
 :root[data-theme="pet"] .item-card,
-:root[data-theme="ai"] .item-card,
 :root[data-theme="edu"] .item-card,
 :root[data-theme="luxury"] .item-card,
 :root[data-theme="saas"] .item-card,
@@ -3935,7 +3875,6 @@ body {
 
 :root[data-theme="light"] .item-card:hover,
 :root[data-theme="pet"] .item-card:hover,
-:root[data-theme="ai"] .item-card:hover,
 :root[data-theme="edu"] .item-card:hover,
 :root[data-theme="luxury"] .item-card:hover,
 :root[data-theme="saas"] .item-card:hover,
@@ -3953,7 +3892,6 @@ body {
 /* 侧栏选中项的黑白反转也柔和一点，不要纯黑纯白 */
 :root[data-theme="light"] .sidebar-item.is-active,
 :root[data-theme="pet"] .sidebar-item.is-active,
-:root[data-theme="ai"] .sidebar-item.is-active,
 :root[data-theme="edu"] .sidebar-item.is-active,
 :root[data-theme="luxury"] .sidebar-item.is-active,
 :root[data-theme="saas"] .sidebar-item.is-active,
@@ -3965,7 +3903,6 @@ body {
 
 :root[data-theme="light"] .sidebar-item.is-active .sidebar-mark,
 :root[data-theme="pet"] .sidebar-item.is-active .sidebar-mark,
-:root[data-theme="ai"] .sidebar-item.is-active .sidebar-mark,
 :root[data-theme="edu"] .sidebar-item.is-active .sidebar-mark,
 :root[data-theme="luxury"] .sidebar-item.is-active .sidebar-mark,
 :root[data-theme="saas"] .sidebar-item.is-active .sidebar-mark,
@@ -3976,7 +3913,6 @@ body {
 
 :root[data-theme="light"] .sidebar-item.is-active .sidebar-count,
 :root[data-theme="pet"] .sidebar-item.is-active .sidebar-count,
-:root[data-theme="ai"] .sidebar-item.is-active .sidebar-count,
 :root[data-theme="edu"] .sidebar-item.is-active .sidebar-count,
 :root[data-theme="luxury"] .sidebar-item.is-active .sidebar-count,
 :root[data-theme="saas"] .sidebar-item.is-active .sidebar-count,
@@ -3988,7 +3924,6 @@ body {
 
 :root[data-theme="light"] .sidebar-item.is-active::before,
 :root[data-theme="pet"] .sidebar-item.is-active::before,
-:root[data-theme="ai"] .sidebar-item.is-active::before,
 :root[data-theme="edu"] .sidebar-item.is-active::before,
 :root[data-theme="luxury"] .sidebar-item.is-active::before,
 :root[data-theme="saas"] .sidebar-item.is-active::before,
@@ -4030,7 +3965,6 @@ body {
 /* 用户反馈：子分类“全部”胶囊仍显示蓝色，补齐 active-bg 的中性灰覆盖 */
 :root[data-theme="light"],
 :root[data-theme="pet"],
-:root[data-theme="ai"],
 :root[data-theme="edu"],
 :root[data-theme="luxury"],
 :root[data-theme="saas"],
@@ -4049,7 +3983,6 @@ body {
 /* 所有主题的筛选/子分类胶囊都用中性灰边框，避免残留蓝色描边 */
 :root[data-theme="light"] .chip.is-active,
 :root[data-theme="pet"] .chip.is-active,
-:root[data-theme="ai"] .chip.is-active,
 :root[data-theme="edu"] .chip.is-active,
 :root[data-theme="luxury"] .chip.is-active,
 :root[data-theme="saas"] .chip.is-active,
@@ -4061,6 +3994,107 @@ body {
 :root[data-theme="dsdark"] .chip.is-active {
   border-color: var(--accent-ring);
   background: var(--active-bg);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+/* ============================== 苔影（深色 · 灰绿 727B6E） ============================== */
+:root[data-theme="moss"] {
+  --bg: #191b19;
+  --surface: #222522;
+  --surface-soft: #2a2e29;
+  --surface-hover: #323831;
+  --surface-raised: #262a25;
+  --border: #3a4037;
+  --border-strong: #4a5246;
+  --text: #eef1ea;
+  --text-soft: #b9c2b3;
+  --muted: #899380;
+  --accent: #727b6e;
+  --accent-hover: #879182;
+  --accent-soft: rgba(114, 123, 110, 0.18);
+  --accent-ring: rgba(114, 123, 110, 0.55);
+  --accent-contrast: #eef1ea;
+  --danger: #e07873;
+  --danger-soft: #3a2424;
+  --star: #b9a886;
+  --shadow: 0 16px 40px rgba(0, 0, 0, 0.36);
+  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-card: none;
+  --scroll-thumb: #4a5246;
+  --titlebar: rgba(25, 27, 25, 0.96);
+  --sidebar-bg: #121412;
+  --selection: rgba(114, 123, 110, 0.22);
+  --brand-gradient: var(--accent);
+  --primary-gradient: #727b6e;
+  --primary-shadow: none;
+  --title-gradient: none;
+  --title-color: var(--text);
+  --title-fill: var(--text);
+  --title-weight: 650;
+  --title-spacing: -0.02em;
+  --glow-a: transparent;
+  --glow-b: transparent;
+  --glow-c: transparent;
+  --app-grid: none;
+  --card-bg: #222522;
+  --card-border: #3a4037;
+  --card-radius: 14px;
+  --card-shadow: none;
+  --card-hover-bg: #2a2e29;
+  --card-hover-border: #4a5246;
+  --card-hover-shadow: none;
+  --icon-bg: #191b19;
+  --icon-border: transparent;
+  --panel-bg: #222522;
+  --menu-bg: #262a25;
+  --active-bg: #343434;
+  --active-bar: var(--accent);
+  --font-heading: "Segoe UI Variable Display", "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+:root[data-theme="moss"] .app { background: var(--bg); }
+:root[data-theme="moss"] .content::before { background: none; }
+:root[data-theme="moss"] .titlebar { backdrop-filter: none; }
+:root[data-theme="moss"] .titlebar-brand-mark {
+  background: #000000;
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: none;
+}
+:root[data-theme="moss"] .content-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: var(--text-soft);
+}
+:root[data-theme="moss"] .content-title { font-weight: 650; }
+:root[data-theme="moss"] .btn { border-radius: 10px; }
+:root[data-theme="moss"] .btn.btn-primary {
+  color: #181b17;
+  background: var(--accent);
+  box-shadow: none;
+}
+:root[data-theme="moss"] .item-card {
+  background: var(--card-bg);
+  border-color: var(--card-border);
+  box-shadow: none;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+:root[data-theme="moss"] .item-card:hover,
+:root[data-theme="moss"] .item-card:hover .item-icon { transform: none; box-shadow: none; }
+:root[data-theme="moss"] .modal-backdrop,
+:root[data-theme="moss"] .dawn-palette-backdrop { backdrop-filter: none; }
+:root[data-theme="moss"] .item-name { font-variant-numeric: tabular-nums; }
+:root[data-theme="moss"] .sidebar-item.is-active { background: #e2e2e2; color: #242424; }
+:root[data-theme="moss"] .sidebar-item.is-active .sidebar-mark { color: #242424; }
+:root[data-theme="moss"] .sidebar-item.is-active .sidebar-count { background: rgba(0, 0, 0, 0.1); color: #242424; }
+:root[data-theme="moss"] .sidebar-item.is-active::before { background: #242424; }
+:root[data-theme="moss"] .chip.is-active {
+  border-color: var(--accent-ring);
+  background: #343434;
   color: var(--text);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
 }
