@@ -4394,3 +4394,107 @@ body {
 .settings-backdrop { z-index: 58; }
 .dawn-palette-backdrop { z-index: 70; }
 .modal-backdrop { z-index: 80; }
+
+/* 关闭行为弹窗：参考截图布局，选项横向排列，配色跟随当前主题 */
+.close-behavior-modal .modal-head {
+  position: relative;
+  justify-content: center;
+  padding: 16px 44px 8px;
+  border-bottom: 0;
+}
+
+.close-behavior-modal .modal-head h3 {
+  font-size: 16px;
+  font-weight: 650;
+  text-align: center;
+}
+
+.close-behavior-modal .modal-head .icon-button {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+}
+
+.close-behavior-modal .modal-body {
+  gap: 14px;
+  padding: 8px 22px 18px;
+}
+
+.close-behavior-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-soft);
+}
+
+.close-behavior-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px 11px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 12.5px;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.close-behavior-option:hover {
+  background: var(--surface-hover);
+}
+
+.close-behavior-option.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.close-behavior-radio {
+  width: 16px;
+  height: 16px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 50%;
+}
+
+.close-behavior-option.is-active .close-behavior-radio {
+  border-color: currentColor;
+}
+
+.close-behavior-option.is-active .close-behavior-radio::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.close-behavior-remember {
+  justify-content: center;
+  font-size: 12.5px;
+}
+
+.close-behavior-modal .modal-foot {
+  justify-content: flex-end;
+  padding: 8px 22px 16px;
+  border-top: 0;
+  background: transparent;
+}
+
+.close-behavior-modal .modal-foot .btn {
+  min-width: 86px;
+  justify-content: center;
+}

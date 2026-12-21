@@ -11,11 +11,13 @@ export function CloseBehaviorDialog({
   onChoose: (behavior: Exclude<CloseBehavior, "ask">, remember: boolean) => void;
 }) {
   const [remember, setRemember] = useState(false);
+  const [choice, setChoice] = useState<Exclude<CloseBehavior, "ask">>("tray");
 
   return (
     <Modal
-      title="关闭快捷管理"
-      width={430}
+      title="点击关闭按钮以后："
+      width={392}
+      className="close-behavior-modal"
       onClose={onCancel}
       footer={
         <>
@@ -24,31 +26,43 @@ export function CloseBehaviorDialog({
           </button>
           <button
             type="button"
-            className="btn btn-danger-soft"
-            onClick={() => onChoose("quit", remember)}
-          >
-            彻底关闭
-          </button>
-          <button
-            type="button"
             className="btn btn-primary"
-            onClick={() => onChoose("tray", remember)}
+            onClick={() => onChoose(choice, remember)}
           >
-            隐藏到托盘
+            确定
           </button>
         </>
       }
     >
-      <p className="dialog-description">
-        选择关闭主窗口后的行为。隐藏到托盘时程序继续运行，可从托盘图标或再次启动程序恢复窗口。
-      </p>
-      <label className="checkbox-row">
+      <div className="close-behavior-options" role="radiogroup" aria-label="关闭主窗口时">
+        <button
+          type="button"
+          role="radio"
+          aria-checked={choice === "tray"}
+          className={`close-behavior-option${choice === "tray" ? " is-active" : ""}`}
+          onClick={() => setChoice("tray")}
+        >
+          <span className="close-behavior-radio" aria-hidden="true" />
+          <span>最小化到系统托盘</span>
+        </button>
+        <button
+          type="button"
+          role="radio"
+          aria-checked={choice === "quit"}
+          className={`close-behavior-option${choice === "quit" ? " is-active" : ""}`}
+          onClick={() => setChoice("quit")}
+        >
+          <span className="close-behavior-radio" aria-hidden="true" />
+          <span>关闭应用</span>
+        </button>
+      </div>
+      <label className="checkbox-row close-behavior-remember">
         <input
           type="checkbox"
           checked={remember}
           onChange={(event) => setRemember(event.target.checked)}
         />
-        <span>不再询问，记住这次选择（可在设置中更改）</span>
+        <span>不再提示</span>
       </label>
     </Modal>
   );

@@ -8,12 +8,14 @@ export function Modal({
   children,
   footer,
   width = 440,
+  className,
   onClose,
 }: {
   title: string;
   children: ReactNode;
   footer?: ReactNode;
   width?: number;
+  className?: string;
   onClose: () => void;
 }) {
   const boxRef = useRef<HTMLDivElement>(null);
@@ -46,7 +48,7 @@ export function Modal({
         if (event.target === event.currentTarget) onClose();
       }}
     >
-      <div className="modal" ref={boxRef} style={{ width }}>
+      <div className={`modal${className ? ` ${className}` : ""}`} ref={boxRef} style={{ width }}>
         <header className="modal-head">
           <h3>{title}</h3>
           <button type="button" className="icon-button" onClick={onClose} aria-label="关闭">
